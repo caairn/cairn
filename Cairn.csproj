@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Builds Cairn.exe for the .NET Framework 4.8 that ships with Windows 10 and 11. Run: dotnet build -c Release
+       (works on Windows, macOS or Linux; the reference assemblies come from NuGet). Build.bat does the same with
+       the csc.exe inside Windows, so the source stays C# 5. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>5</LangVersion>
+    <AssemblyName>Cairn</AssemblyName>
+    <RootNamespace>CairnLauncher</RootNamespace>
+    <ApplicationIcon>assets\cairn.ico</ApplicationIcon>
+    <Product>Cairn</Product>
+    <AssemblyTitle>Cairn</AssemblyTitle>
+    <Description>Cairn, a private personal finance planner</Description>
+    <Version>24.8.0</Version>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <DebugType>none</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\CairnLauncher.cs" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

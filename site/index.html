@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cairn personal finance planner for Windows</title>
+  <meta name="description" content="Cairn is a free money planner for Windows. Type in what you earn, save and owe, and it shows the next step to take and about how much that step is worth.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cairn personal finance planner">
+  <meta property="og:description" content="Type in what you earn, save and owe, and see the next step to take. Free for Windows, or try it in your browser.">
+  <meta property="og:image" content="{{SITE_URL}}img/social.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Hanken Grotesk"; src: url("fonts/HankenGrotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root {
+      --sky: #D3E2EA; --mist: #EDF1EF; --ink: #142A24; --ink-2: #41554E; --line: #B9C9CE;
+      --pine: #1F4F40; --slate: #2B4C70; --clay: #8F4019; --plum: #5E3A66; --moss: #55601F; --base: #142E26;
+      --snow: #FFFFFF; --snow-2: #E8ECE6;
+    }
+    @media (prefers-color-scheme: dark) { :root { --sky: #18262C; --mist: #0C1311; --ink: #F0F5F2; --ink-2: #B1C0B9; --line: #34464B; --base: #1B4235; } }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { margin: 0; overflow-x: hidden; color: var(--ink); background: var(--mist) linear-gradient(var(--sky), var(--mist)) 0 0 / 100% 1500px no-repeat; font: 400 18px/1.55 "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: inherit; text-underline-offset: 3px; }
+    img, video { display: block; }
+    p { margin: 0; text-wrap: pretty; }
+    h1, h2, h3 { margin: 0; text-wrap: balance; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 16px; top: 12px; z-index: 9; padding: 8px 14px; background: var(--ink); color: var(--mist); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 36px; }
+
+    .top { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 21px; text-decoration: none; }
+    .top nav { display: flex; gap: 26px; font-size: 16px; font-weight: 550; }
+    .top nav a { text-decoration: none; padding: 6px 0; }
+    .top nav a:hover { text-decoration: underline; }
+
+    .hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 28px 56px; align-items: end; padding-top: 72px; }
+    h1 { font-size: clamp(46px, 7.6vw, 96px); line-height: .96; letter-spacing: -.04em; font-weight: 750; }
+    .hero p { font-size: 20px; line-height: 1.5; color: var(--ink-2); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-top: 24px; }
+    .btn { display: inline-block; padding: 14px 22px 15px; border-radius: 26px 22px 24px 20px / 22px 26px 22px 24px; background: var(--pine); color: #fff; font-weight: 650; font-size: 17px; line-height: 1.2; text-decoration: none; transition: transform .15s; }
+    .btn:hover { transform: translateY(-2px); }
+    @media (prefers-color-scheme: dark) { .hero .btn { background: #7CC9AB; color: #0B1A14; } }
+    .plain { font-weight: 600; font-size: 17px; }
+
+    /* The page is a cairn: each feature is a wide stone resting on the one below. */
+    .stone { position: relative; margin: -10px auto 0; color: var(--snow); background: var(--c); box-shadow: 0 18px 30px -22px rgba(8, 20, 16, .55); }
+    .stone h2 { font-size: clamp(34px, 4.7vw, 60px); line-height: 1.02; letter-spacing: -.03em; font-weight: 700; }
+    .stone p { margin-top: 20px; }
+    .stone .small, .legal { font-size: 14.5px; line-height: 1.5; color: var(--snow-2); }
+    .js .stone { transform: translateY(-34px) rotate(var(--tilt, .5deg)); }
+    .js .stone.set { transform: none; transition: transform .6s cubic-bezier(.3, 1.35, .5, 1); }
+
+    .clip { position: relative; margin: 0; }
+    .clip img, .clip video { width: 100%; height: auto; border-radius: 14px; background: #F7F5F0; box-shadow: 0 24px 50px -18px rgba(5, 14, 11, .55); }
+    .clip video { position: absolute; inset: 0; height: 100%; box-shadow: none; }
+    .clip button { position: absolute; left: 0; top: 100%; margin-top: 8px; padding: 5px 2px; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .clip button::before { content: ""; display: inline-block; width: 10px; height: 11px; margin-right: 8px; background: linear-gradient(90deg, currentColor 3.5px, transparent 3.5px 6.5px, currentColor 6.5px); }
+    .clip button.off::before { background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+    #next button { color: #fff; }
+    .clip button:hover { text-decoration: underline; }
+
+    #next { max-width: 1040px; margin: 60px auto 0; padding: 0 36px; position: relative; z-index: 1; }
+    .plan { --c: var(--pine); width: min(1120px, 91%); margin-top: -150px; border-radius: 47% 53% 48% 52% / 20% 17% 17% 20%; padding: 236px 10% 150px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+    .finder { --c: var(--slate); --tilt: -.5deg; width: min(1230px, 95%); overflow: hidden; border-radius: 52% 48% 50% 50% / 21% 25% 24% 20%; padding: 130px 9% 0; }
+    .finder .say { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; align-items: start; }
+    .finder .say p:first-child { margin-top: 4px; }
+    .finder .clip { margin-top: 64px; }
+    .finder .clip button { top: auto; bottom: 100%; margin: 0 0 8px; }
+    .retire { --c: var(--clay); width: min(1330px, 97%); border-radius: 45% 55% 53% 47% / 24% 20% 21% 25%; padding: 128px 5% 160px; display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 44px 40px; align-items: center; }
+    .retire h2 { grid-column: 1 / -1; font-size: clamp(44px, 8vw, 108px); letter-spacing: -.04em; line-height: .95; padding-left: 5%; }
+    .offer { --c: var(--plum); --tilt: -.4deg; width: min(1210px, 94%); border-radius: 54% 46% 49% 51% / 22% 26% 21% 24%; padding: 130px 10% 156px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 60px; align-items: center; }
+    .offer > div { order: 2; }
+    .pebble { --c: var(--moss); width: min(1300px, 97%); margin-top: 104px; border-radius: 49% 51% 46% 54% / 24% 21% 20% 23%; padding: 130px 11% 150px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 40px 72px; align-items: center; }
+    .face { position: absolute; left: 22%; top: -101px; width: 170px; height: auto; }
+    .bubbles { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 30px 0 0; padding: 0; list-style: none; font-weight: 550; }
+    .bubbles li { padding: 10px 18px 11px; border-radius: 22px 22px 22px 5px; background: #F3F5E6; color: #2A300D; }
+    .bubbles li:nth-child(2) { margin-left: 44px; }
+    .bubbles li:nth-child(3) { margin-left: 14px; }
+
+    .more { padding-top: 110px; padding-bottom: 110px; }
+    .more > p { font-size: clamp(23px, 2.7vw, 34px); line-height: 1.32; letter-spacing: -.015em; font-weight: 500; max-width: 31em; }
+    .notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 80px; margin-top: 84px; }
+    .notes h2 { font-size: 25px; line-height: 1.2; letter-spacing: -.015em; font-weight: 700; margin-bottom: 10px; }
+    .notes p { color: var(--ink-2); }
+    .notes p + p { margin-top: 12px; }
+
+    .get { --c: var(--base); width: 100%; margin: 0; border-radius: 48% 52% 0 0 / 150px 120px 0 0; padding: 150px 0 48px; box-shadow: none; }
+    .get .wrap { max-width: 1072px; position: relative; }
+    .pile { position: absolute; right: 60px; top: -30px; width: 290px; height: auto; }
+    .js .pile ellipse { opacity: 0; transform: translateY(-46px); }
+    .js .set .pile ellipse { opacity: 1; transform: none; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1), opacity .2s; transition-delay: calc(.25s + var(--n) * .16s); }
+    .get h2 { font-size: clamp(44px, 7vw, 92px); letter-spacing: -.04em; }
+    .get .lead { max-width: 34em; }
+    .get .btn { background: #F3EEE2; color: #142E26; }
+    .legal { margin-top: 92px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, .22); }
+    .legal nav { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 16px; font-weight: 600; color: #fff; }
+    .legal p { margin-top: 14px; max-width: 66em; }
+
+    @media (max-width: 900px) {
+      .hero, .plan, .retire, .offer, .finder .say, .notes { grid-template-columns: minmax(0, 1fr); }
+      .pebble { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); }
+      .stone { padding: 118px 8% 132px; border-radius: 48% 52% 50% 50% / 92px 76px 84px 96px; }
+      .plan { padding-top: 220px; }
+      .plan, .retire, .offer, .pebble { gap: 34px; }
+      .get { margin: 0; padding: 88px 0 36px; border-radius: 48% 52% 0 0 / 92px 76px 0 0; }
+      .pile { position: static; width: 190px; margin-bottom: 34px; }
+      .offer > div { order: 0; }
+    }
+    @media (max-width: 700px) {
+      body { font-size: 17px; }
+      .wrap { padding: 0 22px; }
+      .hero { padding-top: 48px; }
+      .hero p { font-size: 18px; }
+      #next { margin-top: 40px; padding: 0 22px; }
+      .stone { width: 100%; margin-top: -8px; padding: 78px 22px 96px; border-radius: 48% 52% 50% 50% / 46px 38px 42px 48px; }
+      .plan { margin-top: -120px; padding-top: 168px; }
+      .finder { padding-bottom: 0; }
+      .finder .clip { margin-top: 54px; }
+      .pebble { margin-top: 84px; grid-template-columns: minmax(0, 1fr); }
+      .face { width: 128px; top: -76px; left: 24px; }
+      .get { padding: 88px 0 36px; border-radius: 48% 52% 0 0 / 46px 38px 0 0; }
+      .more { padding-top: 72px; padding-bottom: 72px; }
+      .notes { margin-top: 56px; }
+      .legal { margin-top: 60px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .stone, .js .stone.set, .js .pile ellipse { transform: none; transition: none; opacity: 1; } .btn { transition: none; } .face * { animation: none !important; } }
+    .eyes { transform-box: fill-box; transform-origin: center; animation: blink 5s 1.5s infinite; }
+    @keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+  </style>
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="brand" href="./">
+      <svg width="34" height="32" viewBox="9 6 32 34.500" aria-hidden="true"><path d="M10 35c0-3 6-5 15-5s15 2 15 5-5 5-15 5-15-2-15-5z" fill="#2F6B57"/><path d="M13 26c0-2.7 5-4.5 12-4.500S37 23.300 37 26s-4.500 4.200-12 4.200S13 28.700 13 26z" fill="#3F8A70"/><path d="M16.500 18c0-2.400 3.800-4 8.500-4s8.500 1.600 8.500 4-3.600 3.700-8.500 3.700-8.500-1.300-8.500-3.700z" fill="#C86D3B"/><path d="M20.500 10.500c0-2.200 2-3.500 4.500-3.500s4.500 1.300 4.500 3.500-2 3.300-4.500 3.300-4.500-1.100-4.500-3.300z" fill="#7D9B8B"/></svg>
+      Cairn
+    </a>
+    <nav aria-label="Site">
+      <a href="app/">Try it</a>
+      <a href="https://github.com/caairn/cairn">GitHub</a>
+      <a href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero">
+      <h1>A clear plan from your own numbers.</h1>
+      <div>
+        <p>Cairn is a free money planner for Windows. Type in what you earn, save and owe, and it shows the next step to take and about how much that step is worth.</p>
+        <div class="actions">
+          <a class="btn" href="app/">Try it in your browser</a>
+          <a class="plain" href="https://github.com/caairn/cairn/releases/latest/download/Cairn-Windows.zip">Download for Windows</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="next">
+      <figure class="clip" data-clip="next"><picture><source media="(max-width: 700px)" srcset="clips/next-phone.webp" width="780" height="1320"><img src="clips/next-wide.webp" width="2240" height="1400" alt="Cairn's first page with a made-up household. The next step is getting the full 401(k) match, worth $1,280 a year. One button opens the step, the next sets the contribution to 6%, and paying off a credit card takes its place."></picture></figure>
+    </div>
+
+    <section class="stone plan" aria-labelledby="plan-h">
+      <div>
+        <h2 id="plan-h">Try a step before you do it</h2>
+        <p>Cairn lists your next steps, starting with the one that usually helps most. Switch one on to see what it would do to your take-home pay, your tax and the odds that your money lasts. Nothing is saved until you say so.</p>
+        <p class="small">The order comes from common rules of thumb and the numbers you typed in. Cairn doesn't recommend investments.</p>
+      </div>
+      <figure class="clip" data-clip="plan"><picture><source media="(max-width: 700px)" srcset="clips/plan-phone.webp" width="780" height="1320"><img src="clips/plan-wide.webp" width="1360" height="1320" loading="lazy" alt="The Plan page. Steps are switched on one after another, and the odds that the money lasts rise while take-home pay dips a little."></picture></figure>
+    </section>
+
+    <section class="stone finder" aria-labelledby="find-h">
+      <div class="say">
+        <h2 id="find-h">Look up what your employer adds</h2>
+        <div>
+          <p>Search about 55,000 workplace retirement plans by employer. For 106 large employers Cairn already has the match and links to the document that states it. For any other plan, paste what HR sent you and Cairn reads the match from that.</p>
+          <p class="small">Plan details come from filings with the Labor Department and can be out of date, so check yours with HR.</p>
+        </div>
+      </div>
+      <figure class="clip" data-clip="finder"><picture><source media="(max-width: 700px)" srcset="clips/finder-phone.webp" width="780" height="1320"><img src="clips/finder-wide.webp" width="2208" height="1000" loading="lazy" alt="The 401(k) finder. Typing an employer's name brings up its match. Dragging the slider for how much you put in raises what the employer adds until nothing is left on the table."></picture></figure>
+    </section>
+
+    <section class="stone retire" aria-labelledby="ret-h">
+      <h2 id="ret-h">Can you retire at 58?</h2>
+      <figure class="clip" data-clip="retirement"><picture><source media="(max-width: 700px)" srcset="clips/retirement-phone.webp" width="780" height="1320"><img src="clips/retirement-wide.webp" width="2008" height="1110" loading="lazy" alt="The Retirement page. Dragging the retirement age from 58 to 62 raises the odds that the money lasts to 95, with the saved plan still drawn as a dashed line. Starting with a crash like 2008 lowers them a little."></picture></figure>
+      <div>
+        <p>Drag the age and the odds move with it. Cairn runs your numbers through 600 simulated markets and counts how often the money lasts.</p>
+        <p>You can also start with a crash like 2008.</p>
+        <p class="small">These projections are hypothetical. They don't reflect actual investment results and aren't guarantees of future results.</p>
+      </div>
+    </section>
+
+    <section class="stone offer" aria-labelledby="offer-h">
+      <div>
+        <h2 id="offer-h">Weigh a job offer</h2>
+        <p>A bigger salary can come with a smaller match and a bigger insurance bill. Cairn compares both jobs after tax and works out the salary where the two come out even.</p>
+      </div>
+      <figure class="clip" data-clip="offer"><picture><source media="(max-width: 700px)" srcset="clips/offer-phone.webp" width="780" height="1320"><img src="clips/offer-wide.webp" width="1360" height="1320" loading="lazy" alt="Comparing a job offer. A higher salary is typed in, and the result says how much more or less the offer is worth a year after tax."></picture></figure>
+    </section>
+
+    <section class="stone pebble" aria-labelledby="peb-h">
+      <svg class="face" viewBox="4 5 38 33.500" fill="none" aria-hidden="true"><ellipse cx="23" cy="22" rx="18" ry="15.500" fill="#DCE5DF" stroke="#265C4B" stroke-width="1.200"/><ellipse cx="18" cy="11.500" rx="6" ry="2" fill="#fff" fill-opacity=".65"/><g class="eyes" fill="#1B2420"><circle cx="17.500" cy="20" r="1.900"/><circle cx="28.500" cy="20" r="1.900"/></g><path d="M18.500 25.200c2 2.200 7 2.200 9 0" stroke="#1B2420" stroke-width="1.800" stroke-linecap="round"/><g fill="#C86D3B" fill-opacity=".35"><circle cx="12.300" cy="24.500" r="2.200"/><circle cx="33.700" cy="24.500" r="2.200"/></g></svg>
+      <div>
+        <h2 id="peb-h">Ask Pebble</h2>
+        <p>Pebble answers questions using the numbers you typed in, and can try a change without saving it. It works offline from a fixed set of rules, so what you ask stays on your computer.</p>
+        <ul class="bubbles" aria-label="Things you can ask">
+          <li>How do I get to 90% odds?</li>
+          <li>What does Boeing match?</li>
+          <li>Save $20,000 for a car by June 2029</li>
+        </ul>
+      </div>
+      <figure class="clip" data-clip="pebble"><picture><source media="(max-width: 700px)" srcset="clips/pebble-phone.webp" width="780" height="1320"><img src="clips/pebble-wide.webp" width="820" height="1440" loading="lazy" alt="A question typed to Pebble in dark mode, and Pebble's answer with the odds before and after."></picture></figure>
+    </section>
+
+    <div class="wrap more">
+      <p>Cairn also estimates your federal and state income tax, investments included, works out when you'll be out of debt, checks whether your plan's brokerage window is worth opening, and shows what to set aside each month for a house or college.</p>
+      <div class="notes">
+        <section aria-labelledby="priv-h">
+          <h2 id="priv-h">Your numbers stay on your computer</h2>
+          <p>You type them in yourself, so there's no bank to connect. They're saved in a file on your PC, and you can lock that file with a password.</p>
+          <p>Cairn goes online only if you turn on live prices. It then looks up the ticker symbols you hold and sends nothing else.</p>
+        </section>
+        <section aria-labelledby="code-h">
+          <h2 id="code-h">About Cairn</h2>
+          <p>Cairn grew out of preparing financial plans for clients. The screens are React, the math is TypeScript, and a 50 KB C# program runs it on Windows.</p>
+          <p>The federal tax rules were checked against a separate tax model for 4,000 households, and the retirement odds against U.S. market history back to 1871. <a href="https://github.com/caairn/cairn">Read the code on GitHub</a>. It's open source under the MIT license.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="stone get" id="download">
+    <div class="wrap">
+      <svg class="pile" viewBox="0 0 290 262" aria-hidden="true"><ellipse style="--n:0" cx="146" cy="226" rx="142" ry="35" fill="#3F8A70"/><ellipse style="--n:1" cx="140" cy="168" rx="110" ry="28" fill="#5C86B5"/><ellipse style="--n:2" cx="152" cy="119" rx="86" ry="24" fill="#C86D3B"/><ellipse style="--n:3" cx="143" cy="76" rx="60" ry="21" fill="#97709F"/><ellipse style="--n:4" cx="150" cy="38" rx="37" ry="18" fill="#A3AD55"/></svg>
+      <h2>Get Cairn</h2>
+      <p class="lead">Unzip it anywhere on Windows 10 or 11 and open Cairn.exe. Windows may warn you the first time because the app isn't signed yet. Choose More info, then Run anyway.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/caairn/cairn/releases/latest/download/Cairn-Windows.zip">Download for Windows</a>
+        <a class="plain" href="app/">Try it in your browser</a>
+        <a class="plain" href="app/#demo">Watch the guided demo</a>
+      </div>
+      <div class="legal">
+        <nav aria-label="Footer"><a href="sources-and-limits.txt">Sources and limits</a><a href="terms-of-use.txt">Terms of use</a></nav>
+        <p>Cairn is free, educational software. Its figures are estimates for planning, not investment, tax or legal advice. Cairn is not a registered investment adviser, and it doesn't sell or recommend any investment. Projections are hypothetical, don't reflect actual investment results and aren't guarantees of future results.</p>
+        <p>The clips show a made-up household. In the browser version, what you enter stays in that browser. Hanken Grotesk is used under the SIL Open Font License.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Clips load and play only while they're on screen. With reduced motion they wait for a press.
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches, size = matchMedia("(max-width: 700px)").matches ? "phone" : "wide";
+    for (const fig of document.querySelectorAll("[data-clip]")) {
+      const video = document.createElement("video"), button = document.createElement("button");
+      let wanted = !still, seen = false;
+      Object.assign(video, { muted: true, loop: true, playsInline: true, preload: "none" });
+      video.setAttribute("aria-hidden", "true");
+      button.type = "button";
+      const label = () => { button.textContent = wanted ? "Pause" : "Play"; button.classList.toggle("off", !wanted); button.setAttribute("aria-label", button.textContent + " this clip"); };
+      const update = () => {
+        if (!wanted || !seen) return video.pause();
+        if (!video.src) { video.src = `clips/${fig.dataset.clip}-${size}.mp4`; fig.insertBefore(video, button); }
+        video.play().catch((e) => { if (e.name === "NotAllowedError") { wanted = false; label(); } });   // scrolling past also stops a play, and that one comes back
+      };
+      button.onclick = () => { wanted = !wanted; label(); update(); };
+      label(); fig.append(button);
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; update(); }, { threshold: 0.35 }).observe(fig);
+    }
+    // Each stone settles onto the one below as it comes into view.
+    const drop = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { e.target.classList.add("set"); drop.unobserve(e.target); } }, { rootMargin: "0px 0px -12% 0px" });
+    document.querySelectorAll(".stone").forEach((s) => drop.observe(s));
+  </script>
+</body>
+</html>

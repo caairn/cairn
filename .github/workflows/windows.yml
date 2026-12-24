@@ -1,0 +1,99 @@
+# Builds the page, then Cairn.exe on Windows two ways (the .NET SDK and the csc.exe inside Windows), packages
+# the download and runs it. The app's own tests are in tests.yml. To publish the download as the latest GitHub Release, run this workflow from the
+# Actions tab with "Publish a release" ticked.
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Publish a release"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Build the page
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build with build.bat (the compiler inside Windows, no SDK)
+        shell: cmd
+        run: |
+          call build.bat < NUL || exit /b 1
+          if not exist Cairn.exe exit /b 1
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build with the .NET SDK (the shipped build)
+        run: dotnet build Cairn.csproj -c Release -o out
+
+      - name: Put the download together
+        shell: bash
+        run: scripts/package.sh out/Cairn.exe dist/Cairn
+
+      - name: Zip it
+        shell: pwsh
+        run: |
+          $release = "${{ inputs.release }}" -eq "true"
+          Compress-Archive -Path dist/Cairn -DestinationPath "dist/Cairn-Windows.zip"
+          Write-Output "Cairn.exe sha256: $((Get-FileHash out/Cairn.exe -Algorithm SHA256).Hash)"
+          "ZIP=dist/Cairn-Windows.zip", "TAG=windows", "RELEASE=$release" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Run Cairn.exe on Windows
+        shell: pwsh
+        run: |
+          # Starts the packaged Cairn.exe and checks the launcher end to end, then asks it to quit.
+          $exe = Resolve-Path dist/Cairn/Cairn.exe
+          $p = Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe) -PassThru
+          $base = "http://127.0.0.1:47831"
+          $ping = $null
+          for ($i = 0; $i -lt 60 -and -not $ping; $i++) { try { $ping = Invoke-RestMethod "$base/api/ping" -TimeoutSec 2 } catch { Start-Sleep -Milliseconds 500 } }
+          if (-not $ping.ok) { throw "Cairn.exe did not answer /api/ping" }
+          $page = Invoke-WebRequest "$base/"
+          if ($page.Content -notmatch '<title>Cairn</title>') { throw "The app page did not load" }
+          Invoke-RestMethod -Method Put "$base/api/state" -ContentType 'application/json' -Body '{"onboarded":true,"profile":{"age":40},"_updatedAt":4102444800000}' | Out-Null
+          if (-not (Test-Path (Join-Path $env:LOCALAPPDATA 'CairnPlanner\state.json'))) { throw "state.json was not written" }
+          if ((Invoke-RestMethod "$base/api/state").profile.age -ne 40) { throw "The saved state did not read back" }
+          $refused = $false
+          try { Invoke-WebRequest "$base/api/state" -Headers @{ Origin = 'https://example.com' } | Out-Null } catch { $refused = $_.Exception.Response.StatusCode.value__ -eq 403 }
+          if (-not $refused) { throw "A request from another website was not refused" }
+          Invoke-RestMethod -Method Post "$base/api/quit" -Headers @{ 'X-Cairn-Quit' = '1' } | Out-Null
+          if (-not $p.WaitForExit(15000)) { Stop-Process $p -Force; throw "Cairn.exe did not exit when asked" }
+          Write-Output "Cairn.exe $($ping.appVersion) started, served the app, saved and read back state.json, refused another website and quit."
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Cairn-Windows
+          path: dist/*.zip
+
+      - name: Publish the release
+        if: env.RELEASE == 'True'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # There's one release, tagged "windows" and titled without a version. Publishing again replaces it.
+          $exists = $false
+          try { gh release view $env:TAG *> $null; $exists = $LASTEXITCODE -eq 0 } catch { }
+          if ($exists) { gh release delete $env:TAG --yes --cleanup-tag }
+          gh release create $env:TAG $env:ZIP --target $env:GITHUB_SHA --latest --title "Cairn for Windows" --notes "Download Cairn-Windows.zip, unzip it anywhere and open Cairn.exe. Cairn is free, educational software, not investment, tax or legal advice."
+          exit $LASTEXITCODE

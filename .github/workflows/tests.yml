@@ -1,0 +1,68 @@
+# Builds the app and runs its tests on every push: the math and its types, the advice, Pebble, old saves and every page in a browser.
+name: Tests
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: The math's types
+        run: npm run check
+
+      - name: The math, to the dollar
+        run: node tests/math.mjs
+
+      - name: Investments, itemizing, fees, early withdrawals, one of a couple left
+        run: node tests/gains.mjs
+
+      - name: Matches, plan search, old saves, undo
+        run: node tests/core.mjs
+
+      - name: First moves, questions, breakdowns, job offers
+        run: node tests/advice.mjs
+
+      - name: Setup, blanks and the brokerage total
+        run: node tests/setup.mjs
+
+      - name: Each number is typed in one place
+        run: node tests/homes.mjs
+
+      - name: Monthly check-ins
+        run: node tests/checkin.mjs
+
+      - name: Balances from a broker's file
+        run: node tests/positions.mjs
+
+      - name: What you hold against your risk level
+        run: node tests/fit.mjs
+
+      - name: Pebble
+        run: node tests/pebble.mjs
+
+      - name: Install Chromium
+        run: npm install --no-save playwright && npx playwright install --with-deps chromium
+
+      - name: Every page in a browser
+        run: node tests/browser.cjs
+
+      - name: Page length, contrast, touch targets, speed
+        run: node tests/standards.cjs

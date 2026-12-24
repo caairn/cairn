@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { --bg:#F7F5F0; --surface:#EFECE5; --card:#FFFFFF; --border:#E1DCD2; --ink:#1B2420; --muted:#59645F; --accent:#265C4B; --on-accent:#FFFFFF; --accent-soft:#E3EFEA; --danger:#B83A2D; --warn:#A04E1A; --track:#DDD7CC; --s1:#15805F; --s2:#4A7DBA; --s3:#C4622D; --s4:#9A5B9E; --s5:#A87C0C; color-scheme: light; }
+  :root[data-theme="dark"] { --bg:#0F1513; --surface:#161F1C; --card:#1C2622; --border:#2E3C36; --ink:#F1F5F2; --muted:#A5B4AC; --accent:#5CB593; --on-accent:#0B1A14; --accent-soft:#1B362D; --danger:#F08072; --warn:#E69B66; --track:#2C3A34; --s1:#3FA583; --s2:#6A9BDB; --s3:#D9793F; --s4:#A877C4; --s5:#B98F2C; color-scheme: dark; }
+  body { @apply bg-bg text-ink font-sans text-sm antialiased; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  td, th { padding: 0; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .5; }
+  :is(button, input, select, textarea, a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+  input[type="number"]::-webkit-inner-spin-button { display: none; }
+  input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+}
+
+@layer components {
+  .card { @apply bg-card border border-line rounded-2xl p-4 sm:p-5; box-shadow: 0 1px 2px rgba(27,36,32,.03), 0 4px 12px rgba(27,36,32,.02); }
+  .tile { @apply bg-surface border border-line rounded-xl p-3; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-card px-3.5 py-2 text-xs font-medium text-ink transition-colors; }
+  .btn:hover:not(:disabled) { @apply bg-surface; }
+  .btn-primary { @apply bg-accent border-accent text-onaccent; }
+  .btn-primary:hover:not(:disabled) { @apply bg-accent; filter: brightness(1.08); }
+  .btn-soft { @apply bg-soft border-transparent text-accent; }
+  .btn-sm { @apply rounded-lg px-2.5 py-1.5; }
+  .link { @apply text-accent underline underline-offset-2; }
+  :is(button, summary).link { padding-block: 4px; margin-block: -4px; }   /* 24px to press, without moving anything */
+  .input { @apply w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink; }
+  input.input, select.input { height: 2.45rem; }
+  /* The menu's own arrow, as far from the edge as the words in a box. The browser's sits against it and moves the words in. */
+  select.input { appearance: none; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2359645F' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E") no-repeat right .65rem center; }
+  :root[data-theme="dark"] select.input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23A5B4AC' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E"); }
+  [class~="bg-surface"] .input { background-color: var(--card); }   /* on a panel of the same color, a box wouldn't show */
+  .input::placeholder { color: var(--muted); opacity: .75; }
+  .badge { @apply inline-block rounded-full bg-soft px-2.5 py-0.5 text-xs font-medium text-accent; }
+  .lit { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 38%, transparent); border-color: var(--accent); }
+  /* A row someone came to change: a tint that runs past its words, since the box in it has the outline. */
+  .here { background: var(--accent-soft); border-radius: .6rem; box-shadow: -.65rem 0 0 var(--accent-soft), .65rem 0 0 var(--accent-soft); }
+  .here.border-b { border-bottom-color: transparent !important; }
+  .here:not(.ask-row):not(.border-b) { padding-bottom: .65rem; }   /* a whole list, which ends in its buttons */
+  /* In setup's form the boxes and menus on a screen are one width, so their left edges line up. A phone keeps the smaller box beside its label. */
+  @media (min-width: 640px) { .answers .ask-row > span { width: var(--box, 11rem); } .answers .ask-row > select { width: auto; min-width: var(--box, 11rem); max-width: none; } }
+  /* There, a menu is as wide as what's picked, so a short answer stays beside its label too. */
+  @media (max-width: 639px) { .answers .ask-row > select { field-sizing: content; min-width: 8rem; } .answers .ask-row > div:first-child { flex-basis: 9rem; } }
+  /* A long list that scrolls in place: its end fades, so a card cut off there reads as more to come. */
+  .fade-end { mask-image: linear-gradient(to bottom, #000 calc(100% - 1.25rem), transparent); }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  .range { -webkit-appearance: none; appearance: none; height: 25px; margin-block: -9px; background: none; cursor: pointer; width: 100%; }   /* the bar is 7px; the rest is room to press */
+  .range::-webkit-slider-runnable-track { height: 7px; border-radius: 99px; background: var(--fill); }
+  .range::-moz-range-track { height: 7px; border-radius: 99px; background: var(--fill); }
+  .range::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -5.5px; width: 18px; height: 18px; border-radius: 99px; background: var(--accent); border: 2px solid var(--card); box-shadow: 0 1px 4px rgba(0,0,0,.22); }
+  .range::-moz-range-thumb { width: 15px; height: 15px; border-radius: 99px; background: var(--accent); border: 2px solid var(--card); box-shadow: 0 1px 4px rgba(0,0,0,.22); }
+}
+
+@keyframes stone { 0% { opacity: 0; transform: translateY(-22px) scale(.92); } 75% { opacity: 1; transform: translateY(2px) scale(1.02); } 100% { transform: none; } }
+.stone-drop { animation: stone .55s cubic-bezier(.22,1,.36,1) both; }
+@keyframes ripple { from { transform: translate(-50%,-50%) scale(.4); opacity: .8; } to { transform: translate(-50%,-50%) scale(2.8); opacity: 0; } }
+.ripple { position: fixed; width: 26px; height: 26px; border-radius: 99px; border: 2px solid var(--accent); animation: ripple .5s ease-out forwards; }
+.demo-cursor { position: fixed; top: 0; left: 0; transition: transform .55s cubic-bezier(.22,1,.36,1); }
+/* One editable row in a list: name first, remove button last. --cols lays it out on one line. .line-2, and any
+   list in a narrow space, puts the name on its own line and the rest under it in --two. */
+.lines { container-type: inline-size; }
+.line { display: grid; grid-template-columns: var(--cols) 1.75rem; gap: .4rem .5rem; align-items: end; padding: .6rem 0; }
+.line .input { width: 100%; }
+.line-2 { grid-template-columns: var(--two) 1.75rem; }
+.line-2 > :first-child { grid-column: 1 / -2; }
+.line-2 > :nth-last-child(2) { grid-column: span 2; }
+.line-2 > :last-child { grid-column: -2 / -1; grid-row: 1; }
+@container (max-width: 26rem) {
+  .line { grid-template-columns: var(--two) 1.75rem; }
+  .line > :first-child { grid-column: 1 / -2; }
+  .line > :nth-last-child(2):not(:first-child) { grid-column: span 2; }
+  .line > :last-child { grid-column: -2 / -1; grid-row: 1; }
+}
+
+/* A trail of dates: across when there's room, down the side when there isn't. trail-on: it goes on past the last one shown. */
+.trail { display: grid; gap: .75rem; }
+.trail > li { position: relative; padding-left: 1.4rem; }
+.trail > li::before { content: ""; position: absolute; left: 0; top: .3rem; width: .7rem; height: .7rem; border-radius: 99px; background: var(--accent); }
+.trail > li:not(:last-child)::after, .trail-on > li::after { content: ""; position: absolute; left: calc(.35rem - 1px); top: 1.3rem; bottom: -.75rem; width: 2px; background: var(--track); }
+@media (max-width: 767px) { .trail:not(.trail-down) > li:nth-child(3)::after { bottom: 0; } }   /* the last one a phone shows: its line stays inside the card */
+@media (min-width: 768px) {
+  .trail:not(.trail-down) { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .trail:not(.trail-down) > li { padding: 1.4rem 0 0; }
+  .trail:not(.trail-down) > li::before { top: 0; }
+  .trail:not(.trail-down) > li::after { left: 1.1rem; right: -.35rem; top: calc(.35rem - 1px); bottom: auto; width: auto; height: 2px; }
+  .trail:not(.trail-down) > li:last-child::after { right: 0; }
+}
+
+/* Pebble: blinks while awake, and each face makes one move when it appears, then rests. */
+.peb { overflow: visible; }
+.peb * { transform-box: fill-box; transform-origin: center; }
+.peb-body { transform-origin: 50% 92%; }
+.peb-eyes { animation: peb-blink 5s 1.2s infinite; }
+[data-face=cheer] .peb-body { animation: peb-hop .5s 2 ease-out; }
+[data-face=cheer] .peb-sparks { animation: peb-spark .9s both ease-out; }
+[data-face=happy] .peb-body { animation: peb-hop .45s ease-out; }
+[data-face=thinking] .peb-body { animation: peb-wobble 1.1s 2 ease-in-out; }
+[data-face=watch] .peb-body, [data-face=wink] .peb-body { animation: peb-lean .7s ease-out; }
+[data-face=listening] .peb-body { animation: peb-nod .35s ease-out; }
+[data-face=numbers] .peb-glasses { animation: peb-glasses .4s ease-out; }
+[data-face=sleepy] .peb-body { animation: peb-breathe 4s infinite ease-in-out; }
+/* The reactions. --d is a piece's delay, --x and --y where it flies to, --r how far it turns. */
+[data-face=party] .peb-body { animation: peb-hop .56s 3 ease-out; }
+[data-face=party] .fly { animation: peb-burst 1.7s var(--d) cubic-bezier(.2,.75,.5,1) both; }
+[data-face=stack] .peb-body { animation: peb-land 2.3s both; }
+[data-face=stack] .drop { animation: peb-drop .42s var(--d) cubic-bezier(.5,0,.9,.6) both; }
+[data-face=stack] .pile { animation: peb-sway 1.5s 1.75s ease-in-out; transform-origin: 50% 100%; }
+[data-face=stack] .was { animation: peb-gone .01s 1.6s both; } [data-face=stack] .now { animation: peb-show .01s 1.6s both; }
+[data-face=cool] .peb-body { animation: peb-cool 1s .7s ease-in-out; }
+[data-face=cool] .shades { animation: peb-shades .5s .25s cubic-bezier(.3,0,.5,1.35) both; }
+[data-face=cool] .glint { animation: peb-glint .9s 1.1s both; } [data-face=cool] .was { animation: peb-gone .01s .66s both; }
+[data-face=coin] .peb-body { animation: peb-catch 1.15s 2 both; }
+[data-face=coin] .toss { animation: peb-toss 1.15s 2 linear both; } [data-face=coin] .spin { animation: peb-spin .23s 10 linear; }
+[data-face=coin] .follow { animation: peb-follow 1.15s 2 linear both; }
+[data-face=wow] .peb-body { animation: peb-leap .8s cubic-bezier(.2,.9,.3,1); }
+[data-face=wow] .wide { animation: peb-widen .8s cubic-bezier(.2,1.6,.4,1) both; } [data-face=wow] .brows { animation: peb-lift .8s cubic-bezier(.2,1.6,.4,1) both; }
+[data-face=wow] .rays { animation: peb-rays .7s .12s both; }
+[data-face=laugh] .peb-body { animation: peb-shake .22s 8 ease-in-out; } [data-face=laugh] .fly { animation: peb-tear .75s var(--d) 2 ease-out both; }
+[data-face=love] .peb-body { animation: peb-sway 1.3s 2 ease-in-out; } [data-face=love] .beat { animation: peb-beat .65s 4 ease-in-out; }
+[data-face=love] .fly { animation: peb-float 1.9s var(--d) ease-out both; }
+[data-face=huh] .peb-body { animation: peb-tilt 1.9s ease-in-out both; } [data-face=huh] .ask { animation: peb-ask .5s .35s cubic-bezier(.2,1.6,.4,1) both; }
+[data-face=oops] .peb-body { animation: peb-shrink 1.7s ease-in-out both; } [data-face=oops] .sweat { animation: peb-sweat 1.7s .2s ease-in both; }
+[data-face=near] .peb-body { animation: peb-near 2.8s ease-in-out both; } [data-face=near] .friend { animation: peb-roll 1.5s .3s cubic-bezier(.3,.6,.3,1) both; }
+.peb.still * { animation: none !important; } .peb.still .was { opacity: 0; }
+/* A large one above a reply, and the mark Pebble leaves on something you said. */
+.peb-stick { --up: -16px; width: fit-content; padding: 16px 26px 0 4px; margin-bottom: -4px; transform-origin: 20% 100%; }
+.peb-stick.tall { padding-top: 32px; }
+.peb-mark { position: absolute; left: -13px; bottom: -13px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 2px 6px rgb(12 31 24 / .18); }
+.peb-mark svg { width: 18px; height: 18px; }
+.peb-mark.fresh { animation: peb-pop .36s .55s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes peb-burst { 0% { transform: scale(0); } 12% { opacity: 1; } 40% { transform: translate(var(--x), var(--y)) rotate(calc(var(--r) * .5)); } 100% { transform: translate(calc(var(--x) * 1.35), calc(var(--y) + 34px)) rotate(var(--r)); opacity: 0; } }
+@keyframes peb-drop { from { transform: translateY(-34px); opacity: 0; } 30% { opacity: 1; } }
+@keyframes peb-land { 0%, 16% { transform: none; } 20% { transform: scale(1.07, .9); } 26%, 38% { transform: none; } 42% { transform: scale(1.06, .91); } 48%, 60% { transform: none; } 64% { transform: scale(1.05, .93); } 72%, 100% { transform: none; } }
+@keyframes peb-sway { 0%, 100% { transform: none; } 25% { transform: rotate(-5deg); } 70% { transform: rotate(4deg); } }
+@keyframes peb-gone { to { opacity: 0; } } @keyframes peb-show { from { opacity: 0; } }
+@keyframes peb-shades { from { transform: translateY(-30px) rotate(-14deg); opacity: 0; } }
+@keyframes peb-cool { 0%, 100% { transform: none; } 35% { transform: rotate(-7deg); } 65% { transform: rotate(2deg); } }
+@keyframes peb-glint { 0% { transform: translateX(-7px); opacity: 0; } 30%, 60% { opacity: .95; } 100% { transform: translateX(7px); opacity: 0; } }
+@keyframes peb-toss { 0%, 100% { transform: none; animation-timing-function: cubic-bezier(.15,.7,.5,1); } 50% { transform: translateY(var(--up, -6px)); animation-timing-function: cubic-bezier(.5,0,.85,.3); } }
+@keyframes peb-spin { 0%, 100% { transform: none; } 50% { transform: scaleX(.08); } }
+@keyframes peb-follow { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(-3.6px); } }
+@keyframes peb-catch { 0% { transform: scale(1.06, .9); } 14%, 100% { transform: none; } }
+@keyframes peb-leap { 0% { transform: none; } 14% { transform: scale(1.1, .84); } 45% { transform: translateY(-9px) scale(.92, 1.1); } 78% { transform: scale(1.05, .94); } 100% { transform: none; } }
+@keyframes peb-widen { 0%, 18% { transform: scale(.5); } } @keyframes peb-lift { 0%, 18% { transform: translateY(5px); } }
+@keyframes peb-rays { 0% { opacity: 0; transform: scale(.7); } 50% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes peb-shake { 0%, 100% { transform: none; } 25% { transform: translate(-.8px, -1.5px) rotate(-3deg); } 75% { transform: translate(.8px, .5px) rotate(3deg); } }
+@keyframes peb-tear { 0% { transform: scale(.2); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)); opacity: 0; } }
+@keyframes peb-beat { 0%, 100% { transform: none; } 40% { transform: scale(1.28); } }
+@keyframes peb-float { 0% { transform: translateY(8px) scale(.2); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)); opacity: 0; } }
+@keyframes peb-tilt { 0% { transform: none; } 25%, 70% { transform: rotate(9deg); } 100% { transform: rotate(5deg); } }
+@keyframes peb-ask { from { transform: translateY(7px) scale(.2) rotate(-25deg); opacity: 0; } }
+@keyframes peb-shrink { 0% { transform: none; } 22% { transform: scale(1.04, .9); } 40%, 75% { transform: translateX(-1.5px) scale(.97, .95) rotate(-3deg); } 100% { transform: none; } }
+@keyframes peb-sweat { 0% { transform: translateY(-5px) scale(.3); opacity: 0; } 25% { opacity: 1; } 100% { transform: none; } }
+@keyframes peb-near { 0% { transform: none; } 45%, 100% { transform: rotate(4deg); } }
+@keyframes peb-roll { from { transform: translateX(26px) rotate(200deg); opacity: 0; } 25% { opacity: 1; } }
+/* Pebble's drawer: it slides in and out, and what's said arrives in bubbles. */
+.peb-drawer { animation: peb-in .28s cubic-bezier(.2,.85,.25,1); }
+.peb-drawer.out { animation: peb-away .22s cubic-bezier(.5,0,.8,.4) forwards; }
+@keyframes peb-in { from { transform: translateY(100%); } }
+@keyframes peb-away { to { transform: translateY(100%); } }
+@media (min-width: 640px) { .peb-drawer { animation-name: peb-in-side; } .peb-drawer.out { animation-name: peb-away-side; } }
+@keyframes peb-in-side { from { transform: translateX(100%); } }
+@keyframes peb-away-side { to { transform: translateX(100%); } }
+.peb-says { width: fit-content; max-width: 94%; padding: 9px 14px; border-radius: 18px 18px 18px 6px; background: var(--surface); transform-origin: 0 100%; }
+.peb-mine { transform-origin: 100% 100%; animation: peb-pop .3s cubic-bezier(.2,1.25,.4,1) both; }
+.peb-dots { display: flex; gap: 5px; padding: 14px 16px; animation: peb-pop .26s cubic-bezier(.2,1.25,.4,1) both; }
+.peb-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: peb-dot .9s infinite ease-in-out; }
+.peb-dots i:nth-child(2) { animation-delay: .13s; } .peb-dots i:nth-child(3) { animation-delay: .26s; }
+@keyframes peb-pop { from { opacity: 0; transform: translateY(10px) scale(.9); } }
+@keyframes peb-dot { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+.peb-parts > * { animation: peb-rise .32s cubic-bezier(.2,.8,.3,1) both; }
+.peb-parts > :nth-child(2) { animation-delay: .08s; } .peb-parts > :nth-child(3) { animation-delay: .15s; } .peb-parts > :nth-child(n+4) { animation-delay: .22s; }
+.peb-parts > .peb-says { animation-name: peb-grow; }
+@keyframes peb-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes peb-grow { from { opacity: .3; transform: scale(.94); } }
+.peb-slide { display: grid; grid-template-rows: 0fr; opacity: 0; margin-top: 0 !important; transition: grid-template-rows .24s ease, opacity .18s; }
+.peb-slide.on { grid-template-rows: 1fr; opacity: 1; }
+.peb-slide > div { min-height: 0; overflow: hidden; } .peb-slide.on > div { overflow: clip; overflow-clip-margin: 6px; }
+@starting-style { .peb-slide.on { grid-template-rows: 0fr; opacity: 0; } }
+@keyframes peb-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+@keyframes peb-hop { 0%, 100% { transform: none; } 15% { transform: scale(1.06, .9); } 50% { transform: translateY(-5px) scale(.97, 1.04); } 85% { transform: scale(1.04, .94); } }
+@keyframes peb-spark { 0% { opacity: 0; transform: scale(.6); } 40% { opacity: 1; } 100% { opacity: .9; transform: none; } }
+@keyframes peb-wobble { 0%, 100% { transform: none; } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+@keyframes peb-lean { 0%, 100% { transform: none; } 40% { transform: rotate(-7deg); } }
+@keyframes peb-nod { 0%, 100% { transform: none; } 50% { transform: translateY(2px); } }
+@keyframes peb-glasses { from { opacity: 0; transform: translateY(-9px); } }
+@keyframes peb-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.03, .96); } }
+@media (prefers-reduced-motion: reduce) { .peb * { animation: none !important; } .peb .fly { display: none; } .peb .was { opacity: 0; } *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+.print-only { display: none; }
+@media print {
+  :root, :root[data-theme="dark"] { --bg:#fff; --surface:#fff; --card:#fff; --border:#ccc; --ink:#000; --muted:#444; --accent:#265C4B; --accent-soft:#fff; }
+  .no-print { display: none !important; }
+  .print-only { display: block; }
+  .print-only section { break-inside: avoid; }
+}

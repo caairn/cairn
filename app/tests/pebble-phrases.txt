@@ -1,0 +1,1291 @@
+# What people type to Pebble, and what each line should come to on the sample household.
+# "saves" and "tries" name the number that changes; anything else is the answer it reaches. "chat" is small talk, "lost" is a shrug.
+# After a change you meant: node tests/pebble.mjs --update, then read the diff.
+hi => hi
+hey pebble how are you => howru
+how's it going? => howru
+good morning => hi
+what's up => hi
+I'm bored => bored
+tell me a fun fact => insight
+tell me something interesting => insight
+I love you pebble => love
+you're cute => love
+you're the best => love
+that's amazing => love
+wow => wow
+lol => laugh
+haha => laugh
+ok => ok
+k => ok
+hmm => ok
+I see => ok
+oh no => ugh
+ugh => ugh
+that sucks => ugh
+this is confusing => confused
+I don't understand => confused
+I'm confused => confused
+I don't get it => confused
+can you repeat that => again
+say that again => again
+you already said that => repeated
+are you there? => there
+are you human => who
+how old are you => oldrock
+where do you live => whererock
+what's a cairn? => cairnis
+why are you a rock => whyrock
+why are you called pebble => whyrock
+do you sleep => sleep
+do you have feelings => feelrock
+happy new year => holiday
+merry christmas => holiday
+thanks pebble you rock => love
+you're wrong => wrong
+I hate this => rude
+you suck => rude
+test => test
+asdfgh => lost
+? => blank
+yes => chat
+I'm so bad with money => badwith
+I'm terrible at saving => badwith
+I feel behind => worry
+I'm embarrassed about my debt => shame
+I hate my job => quit
+I want to quit my job => quit
+I got fired today => jobloss
+I lost my job => jobloss
+I got a raise! => raise
+I got promoted => raise
+I got a new job => newjob
+I paid off my credit card! => paidoff
+I paid off my car => paidoff
+I hit 100k saved => milestone
+I'm debt free => debtfree
+I just retired => retiredme
+I'm getting divorced => divorce
+I'm getting married next year => tries filingStatus=mfj, partnerAge=34
+we're having a baby => baby
+my wife is pregnant => baby
+my wife is 36 => saves filingStatus=mfj, partnerAge=36
+my dad died and left me 50k => death
+my mom passed away => death
+my husband died => death
+I'm sick => illness
+I had a medical emergency => illness
+I just turned 50 => saves age=50
+it's my birthday => birthday
+I just graduated => graduated
+I just moved to Texas => saves stateCode=TX, localTaxPct=0
+I bought a house => boughthouse
+I bought a house for 450k with a 6.5% mortgage of 360k => saves debts, homeValue=450000
+I sold my car => soldcar
+my car broke down => surprisebill
+I need a new roof => surprisebill
+I can't pay my bills => bills
+I can't afford rent => bills
+I live paycheck to paycheck => paycheck2
+I'm broke => bills
+I spend too much => overspend
+I can't stop spending money => overspend
+I overspent this month => overspend
+I have a gambling problem => gambling
+my partner and I fight about money => fights
+how do I talk to my partner about money => fights
+should we combine finances => combine
+I'm saving for a wedding => goals
+am I behind for my age? => peers
+how do I compare to other people? => peers
+what's the average 401k balance at 40? => peers
+what is the average net worth for my age => peers
+how much should I have saved by 40? => byage
+how much should I have saved by now => byage
+am I rich => peers
+am I middle class => peers
+am I doing better than average => peers
+is my salary good => goodpay
+how much should I spend on rent? => rent
+what's a good budget? => fiftythirty
+how do I make a budget? => fiftythirty
+what is the 50/30/20 rule => fiftythirty
+how much can I spend each month? => spendnow
+how much is left over each month => spendnow
+where does my money go => flow
+how much do I make an hour? => hourly
+what's my hourly rate => hourly
+how much do I make after tax => tax
+what's my take home pay => tax
+how much is my paycheck => tax
+what percent of my income goes to rent => rent
+what's my savings rate => investing
+am I saving enough? => much401
+how much should I save a month => much401
+how big should my emergency fund be? => howmuchcash
+where should I keep my emergency fund? => wherecash
+what's a high yield savings account => chat
+are CDs a good idea => safeplaces
+should I buy t-bills => safeplaces
+should I buy I bonds => safeplaces
+how much cash should I hold => howmuchcash
+how much cash do I have => chat
+do I have too much cash => cash
+how can I cut my expenses => saving
+how can I make more money => moreincome
+should I get a side hustle => moreincome
+I want to start a side hustle => moreincome
+how do I ask for a raise => askraise
+how much is $100 a month worth over 20 years => growth
+what's $500 a month for 30 years => growth
+how much will 10k grow to in 20 years => growth
+if I invest 10000 today what will it be worth in 25 years => growth
+how long to double my money => double
+how long until I have 100k => future
+when will I hit 1 million => future
+when will I be a millionaire => future
+how long will it take to save 20k => howlong
+what is 15% of my salary => percent
+what's 20% of 85000 => percent
+what is 4% of 1.2 million => percent
+350 * 12 => sum
+what's 1250 x 12 => sum
+100000 / 26 => sum
+how much debt do I have => howmuchdebt
+what do I owe => howmuchdebt
+what's my highest interest debt => whichdebt
+which debt should I pay first => whichdebt
+should I pay off my student loans early => payearly
+should I consolidate my debt => consolidate
+should I do a balance transfer => consolidate
+what about student loan forgiveness => forgive
+what is PSLF => forgive
+what's my debt to income ratio => dti
+is my debt too high => dti
+how do I improve my credit score => score
+what's a good credit score => score
+should I close my credit card => closecard
+should I use a credit card => usecard
+how much interest am I paying => interest
+how much interest do I pay a month => interest
+should I take a 401k loan => loan401
+can I borrow from my 401k => loan401
+can I take money out of my 401k => cashout
+early withdrawal penalty => cashout
+what happens if I withdraw early from my 401k => cashout
+should I use my 401k to pay off debt => cashout
+should I file for bankruptcy => bankrupt
+debt collectors are calling me => collectors
+what is a payday loan => payday
+should I refinance => mortgage
+15 or 30 year mortgage => fifteen
+can I afford a $30k car => chat
+should I lease or buy a car => lease
+how much car can I afford => howmuchcar
+can I afford a vacation => affordany
+can I afford a $3000 vacation => chat
+can I afford a baby => kidcost
+can I afford to buy a house => house
+how much house can I afford => house
+how much do I need for a down payment => downpay
+should I buy a house now => buynow
+should I sell my house => buynow
+should I rent or buy => rent
+what's PMI => chat
+what is a 401k => chat
+how does a 401k work => chat
+how much should I put in my 401k => much401
+is 10% enough for my 401k => much401
+what's my contribution rate => investing
+what happens to my 401k if I leave my job => old401
+what should I do with my old 401k => old401
+should I roll over my 401k => old401
+should I roll my old 401k into an IRA => old401
+am I maxing out my 401k => maxing
+how much more can I put in my 401k => maxing
+how do I change my contribution => change
+what is the difference between a 401k and an IRA => iraor401
+what's the difference between a roth ira and a traditional ira => difference
+difference between hsa and fsa => difference
+what is an FSA => chat
+should I open a roth ira => openira
+how do I open an IRA => openira
+where should I open an IRA => openira
+which is better fidelity or vanguard => brokers
+what's better a 401k or a roth ira => iraor401
+where should I put my next dollar => nextdollar
+where should my next $500 go => nextdollar
+what is a brokerage account => taxable
+should I open a brokerage account => taxable
+what's a 403b => chat
+what is a solo 401k => chat
+I'm self employed what should I do => selfemp
+what is an annuity => chat
+should I buy an annuity => annuity
+should I get whole life insurance => wholelife
+what is an ESPP => chat
+what are RSUs => rsu
+should I sell my RSUs => rsu
+do I have a pension => chat
+what's a pension => chat
+what is a trust => chat
+do I need a trust => trust
+do I need a will => estate
+who should be my beneficiary => benef
+do I need a financial advisor => advisor
+how do I find a financial advisor => advisor
+what is a fiduciary => chat
+how should I invest => invest
+what should I invest in => chat
+is the stock market going to crash => crash
+is now a good time to invest => invest
+should I invest a lump sum or dollar cost average => lump
+what is dollar cost averaging => chat
+what is a stock => chat
+what is a bond => chat
+what's an index fund => chat
+what is a mutual fund => chat
+what is a target date fund => chat
+should I use a target date fund => chat
+what are dividends => chat
+should I buy dividend stocks => dividend
+should I buy gold => chat
+should I buy bitcoin => chat
+should I buy real estate => realestate
+is real estate a good investment => realestate
+what is a REIT => chat
+how risky is my portfolio => riskfit
+am I too conservative => riskfit
+am I too aggressive => riskfit
+how much should I have in stocks => share
+how much should I have in bonds => share
+should I rebalance => rebalance
+how do I rebalance => rebalance
+when should I rebalance => rebalance
+what return are you using => returns
+what return do you assume => returns
+what is my expected return => returns
+what's the average stock market return => returns
+how much could I lose => crash
+what's the worst that could happen => crash
+what if the market drops 30% => drop
+what if there's a recession when I retire => crashatretire
+what is sequence of returns risk => chat
+am I diversified => mix
+do I have too much in one stock => rsu
+what are my fees => chat
+are my fees too high => fees
+how much am I paying in fees => fees
+what do you think of the s&p 500 => sp500
+is VOO good => sp500
+should I buy VTI => sp500
+should I sell my apple stock => chat
+what tax bracket am I in => tax
+how much tax will I pay => tax
+how much do I pay in taxes => tax
+why do I pay so much tax => whytax
+how do I pay less tax => tax
+am I getting a refund => refund
+will I owe taxes => refund
+when are taxes due => taxday
+when is the tax deadline => taxday
+how do I file my taxes => taxday
+should I itemize => itemize
+what is the standard deduction => chat
+what's my marginal rate => chat
+what's my effective tax rate => tax
+how are capital gains taxed => gains
+what is capital gains tax => gains
+what is tax loss harvesting => harvest
+how is my bonus taxed => bonustax
+how much tax on a $10,000 bonus => bonustax
+do I pay tax on social security => sstax
+is social security taxed => sstax
+how will my retirement income be taxed => rettax
+what about state taxes => statetax
+does texas have income tax => statetax
+which states have no income tax => notax
+best state to retire in => beststate
+what deductions can I take => itemize
+how does the child tax credit work => ctc
+what if I get married => tries filingStatus=mfj, partnerAge=34
+should we file jointly or separately => joint
+how do I change my W-4 => w4
+what's a W-4 => chat
+what's a 1099 => chat
+self employment tax => selfemp
+can I retire => odds
+can I retire early => when
+when can I retire => when
+what age can I retire => when
+can I retire at 55 => tries retireAge=55
+can I retire at 62 with 1 million => withsum
+how much do I need to retire => enough
+how much do I need to retire at 60 => tries retireAge=60
+what's my number => enough
+how much will I have at 60 => haveat
+how much will I have at 65 => haveat
+will I run out of money => runout
+when will I run out of money => runout
+what are the chances I run out of money => runout
+what is a good retirement age => goodage
+how long will my money last => runout
+how long do I have until I retire => yearsleft
+how many years until I retire => yearsleft
+how much can I spend in retirement => spend
+what is the 4% rule => chat
+does the 4% rule work => chat
+how much social security will I get => ssamount
+how much will I get from social security => ssamount
+when should I take social security => ss
+will social security run out => sscut
+is social security going away => sscut
+what if social security gets cut => sscut
+what if social security is cut by 25% => sscut
+what if I live to 100 => tries planToAge=100
+what if I die early => dieearly
+when can I get medicare => medicareage
+how much does medicare cost => medicarecost
+what is medicare part b => chat
+what about health insurance if I retire early => health
+what about long term care => longcare
+do I need long term care insurance => longcare
+do I get the saver's credit => saverhelp
+what is the saver's match => saverhelp
+savers match => saverhelp
+can I get the government match for saving => saverhelp
+what happens to social security if I retire early => ssyears
+does stopping work early lower my social security => ssyears
+social security 35 years => ssyears
+how much do I pay for health insurance => premiums
+what comes out of my paycheck for health insurance => premiums
+my health insurance is 200 a month => saves healthPremiumMonthly=200
+health premium 150 => saves healthPremiumMonthly=150
+what if I need a nursing home => longcare
+what if social security is cut by 30% => sscut
+what if there's no social security => sscut
+how much is health insurance before 65 => health
+can I get help with a marketplace plan => health
+my wife retires at 55 => chat
+what if inflation stays high => inflation
+what if I work part time in retirement => parttime
+what if I never retire => never
+what if I retire abroad => abroad
+how much should I withdraw => spend
+which account should I withdraw from first => withdrawfirst
+what is a bridge account => chat
+what is coast fire => coast
+am I coast fire => coast
+what is FIRE => chat
+what's barista fire => chat
+what if I take a year off => yearoff
+what if I lose my job for 6 months => nojob
+what if my wife stops working => chat
+what if I get a 5% raise => tries income=134400
+what if I save $500 more a month => tries planMonthlyContrib=800
+what if I save nothing => coast
+what if I pay off my mortgage => mortgage
+what if I move to florida => tries stateCode=FL, localTaxPct=0
+what if I have another kid => tries kids=1
+what if we have twins => tries kids=2
+what if returns are 4% => tries planReturnPct=4
+what if I max everything => tries k401DeferralPct=19.2, iraAnnualContrib=7500, hsaAnnualContrib=4400
+what if I spend 20% less => tries totalMonthly=4266
+what if I retire 3 years early and move to nevada => tries retireAge=55, stateCode=NV, localTaxPct=0
+what if I win the lottery => lottery
+how much does it cost to raise a kid => kidcost
+how much should I save for college => savecollege
+how do I save for college => college
+should I open a 529 => college
+should I pay for my kid's college or save for retirement => collegeorretire
+how do I teach my kids about money => teachkids
+what's a custodial account => chat
+what is a trump account => trumpacct
+how do I save for a down payment => downpay
+I want to buy a house in 5 years => downpay
+I want to save 10k by next december => permonth
+I want to go to Japan next year => trip
+how much a month to save 12000 by december => permonth
+when will I reach my goal => future
+what can you do => help
+what's on this page => chat
+how do I add an account => add
+how do I add my 401k => add
+how do I add a debt => add
+how do I change my salary => change
+how do I delete a goal => remove
+how do I add my wife => add
+how do I connect my bank => bank
+can you connect to my bank => bank
+how do I back up => chat
+how do I print this => printhow
+how do I delete my data => deletedata
+is this free => free
+who made this app => maker
+is this financial advice => notadvice
+can I trust you => trust
+where is my data stored => privacy
+does this work on my phone => phone
+how do I turn on dark mode => chat
+how do I change the tax year => change
+what changed => changed
+what changed since last time => changed
+what did I do last week => changed
+what are you assuming => returns
+what's missing => missing
+what haven't I told you => missing
+what do you know about me => know
+summarize my finances => summary
+give me a summary => summary
+what am I doing well => well
+what am I doing wrong => wrong2
+what's my biggest problem => problem
+what should I worry about => problem
+rate my finances => grade
+give me a grade => grade
+what's the one thing I should do => onething
+motivate me => motivate
+give me some advice => next
+surprise me => insight
+what's my plan => plan
+how old am I => myage
+what state do I live in => mystate
+what's my salary => chat
+what's my name => myname
+when do I retire => whenplan
+what is my net worth => worth
+how much is in my 401k => chat
+how much is in my roth ira => chat
+how much do I have invested => invested
+how much do I have saved => invested
+how much am I investing => investing
+how much does my employer put in => employeradds
+what do I spend a month => myspend
+my wife makes 70k => saves filingStatus=mfj, partnerAge=34, partnerIncome=70000
+my rent is 1800 => rent
+my rent went up by $200 => saves essentialMonthly=4300, totalMonthly=5533
+I make 25 an hour => saves income=52000
+I make 6k a month => saves income=72000
+I'm 34 => chat
+call me Sam => saves name=Sam
+I spend 4500 a month => saves totalMonthly=4500
+I have 30k in student loans at 5.5% => saves debts
+I have 12000 in my hsa => saves hsaBalance=12000
+put $300 a month in my roth ira => saves iraAnnualContrib=3600
+I want to retire at 60 => tries retireAge=60
+I plan to retire at 60 => tries retireAge=60
+add 5000 to my savings => saves cash=41000
+set my salary to 90k => saves income=90000
+increase my 401k to 12% => saves k401DeferralPct=12
+my 401k is worth 150k => saves k401Balance=150000
+I'm single => single
+we have 2 kids => saves kids=2
+whats my net wroth => worth
+wen can i retire => when
+how much shuold i save => saving
+am i on trakc => status
+social securty => ss
+wats a roth => chat
+emergancy fund => cash
+credt card debt => debt
+yo => hi
+sup pebble => hi
+gm => hi
+have a good night => bye
+brb => bye
+that's helpful => love
+cool thanks => thanks
+nice! => glad
+omg => wow
+no way => wow
+sorry => sorry
+my bad => sorry
+who are you => who
+are you chatgpt => who
+what's your favorite color => favorite
+tell me a joke => joke
+another one => lost
+are you smart => smart
+do you like me => likeme
+I'm tired => roughday
+I'm so happy => happyday
+today was a good day => goodday
+I'm stressed about money => worry
+money makes me anxious => worry
+I feel like I'll never retire => when
+I don't know where to start => start
+I have no savings => nosavings
+I have no idea what I'm doing => badwith
+I'm drowning in debt => howout
+my credit is terrible => score
+I got a bonus => windfall
+I got a $3000 bonus => windfall
+I got a tax refund of 2400 => windfall
+my grandma left me $20,000 => windfall
+I got into college => gotin
+my son starts college in 2 years => college
+my kid got a job => newjob
+I had to put the dog's surgery on a credit card => illness
+my landlord raised my rent => rent
+my rent is going up 150 a month => saves essentialMonthly=4250, totalMonthly=5483
+groceries are so expensive => expensive
+everything is so expensive => expensive
+my hours got cut => paycut
+I took a pay cut => paycut
+I'm switching jobs => offer
+I'm starting a business => business
+I want to start investing => invest
+I want to save more => saving
+I want to buy a car => buycar
+I want to be rich => rich
+I want to move out of my parents house => movingout
+I want to pay off my house early => mortgage
+can I afford kids => kidcost
+can I afford to have another baby => kidcost
+can I afford to quit => quit
+can I retire at 50 => tries retireAge=50
+can I ever retire => when
+can I stop contributing to my 401k => coast
+is it smart to pay off my car early => payearly
+is it too late to start saving => worry
+is it ok to have a car loan => okdebt
+is my emergency fund big enough => cash
+is 75% good => odds
+is 84k a year enough in retirement => enough
+do I make good money => goodpay
+do I need life insurance => insurance
+how much life insurance do I need => insurance
+do I have enough insurance => insurance
+what's my mortgage payment => mortgage
+what would a 400k mortgage cost => loan
+how much is a 350k house a month => loan
+mortgage on 400k at 6.5% => loan
+what's the monthly payment on a 25k car loan at 7% => loan
+how long to pay off 10k at 20% paying 300 a month => loan
+how long to pay off my credit card => debtdate
+if I pay 300 a month on my card when is it paid off => tries debtExtraMonthly=160
+should I pay more than the minimum => minimum
+snowball or avalanche => strategy
+what's the snowball method => strategy
+what is apr => chat
+what's an expense ratio => chat
+what is compound interest => chat
+what is net worth => chat
+what is inflation => chat
+what's a recession => chat
+what's a bear market => chat
+what is vesting => chat
+what's a hardship withdrawal => cashout
+what's an HDHP => chat
+what's a deductible => chat
+what is an RMD => chat
+what is a 457 => chat
+what is a tsp => chat
+what's a sep ira => chat
+how much can I contribute to an ira in 2026 => limits
+what's the 401k limit => limits
+what are the hsa limits => limits
+can I have a 401k and an ira => iraor401
+can I have two 401ks => two401
+do I pay taxes on my 401k => acctax
+when can I withdraw from my 401k => whenout
+at what age can I take out ira money => whenout
+what if I retire at 62 instead => tries retireAge=62
+what if I retire at 55 and spend 60k => tries retireAge=55, goalAnnualSpend=60000
+what if I make 150k => tries income=150000
+what if I save 1000 a month => tries planMonthlyContrib=1000
+what if I max out my 401k => tries k401DeferralPct=19.2
+what if inflation is 5% => inflation
+what if I inherit 200k => windfall
+what if I buy a 500k house => house
+what if I live to 90 => tries planToAge=90
+what if stocks do badly => crash
+what if I claim social security at 62 => tries ssClaimAge=62
+what if I have a kid => tries kids=1
+what if I pay an extra 200 a month on my debt => tries debtExtraMonthly=200
+what happens to my debt when I die => dieearly
+what happens if I miss a payment => missed
+how do I build credit => score
+how do I check my credit score => score
+how do I freeze my credit => freeze
+how do I negotiate salary => askraise
+how do I save money on groceries => startnow
+how do I get out of debt => howout
+how do I start a budget => fiftythirty
+how do I track my spending => trackspend
+how do I pick a health plan => healthplan
+hsa or ppo => healthplan
+buy or lease => lease
+term or whole life insurance => wholelife
+stocks or bonds => difference
+savings or investing => saveorinvest
+invest or pay off mortgage => debtinvest
+should I put more in my 401k or pay off debt => debtinvest
+should I get a roommate => roommate
+should I buy a new car => buycar
+should I sell my stocks => panic
+should I buy crypto => chat
+should I buy points on a mortgage => points
+should I tip => lost
+should I help my parents with money => familymoney
+should I lend money to a friend => familymoney
+should I cosign a loan => familymoney
+where can I cut back => saving
+where should I retire => beststate
+where do I see my taxes => chat
+where are my goals => chat
+why is my net worth down => changed
+why are my odds so low => lowodds
+why should I invest => whyinvest
+why do I need an emergency fund => whyfund
+when is payday => whenpaid
+when do I get my w2 => chat
+when will my debt be gone => debt
+when will my car be paid off => debtdate
+what's 128000 / 12 => sum
+12% of 5000 => percent
+what is 7 times 8 => sum
+5+5 => sum
+split 3000 three ways => split
+how much is 25 an hour a year => hourly
+convert 60000 a year to hourly => hourly
+how many weeks until christmas => lost
+what day is it => today
+what's the weather => offtopic
+who won the game => offtopic
+write me a poem => offtopic
+what's the stock price of apple => live
+what is the fed rate => live
+what are mortgage rates right now => live
+is the market up today => live
+my wife and I make 200k together => chat
+we spend about 6000 a month => saves totalMonthly=6000
+I have a pension of 2000 a month => saves pensionMonthly=2000
+my house is worth 450k => saves homeValue=450000
+I owe 280k on my house at 3% => saves debts
+I put 10% in my 401k => saves k401DeferralPct=10
+my employer matches 4% => saves k401MatchRatePct=100, k401MatchCapPct=4, k401Match2RatePct=0, k401Match2CapPct=0, k401Match3RatePct=0, k401Match3CapPct=0, k401MatchInDollars=0, k401MatchMaxDollars=0, profitSharingPct=0
+I have 3 credit cards => cards
+I don't have a 401k => noplan
+my company doesn't offer a 401k => noplan
+I'm a teacher => myjob
+I'm in the military => myjob
+I'm a freelancer => selfemp
+I'm 62 and still working => saves age=62
+I'm retiring next month => retiresoon
+delete that => chat
+never mind => chat
+that's not right => wrong
+that's not what I asked => wrong
+you didn't answer my question => wrong
+what do you mean by odds => odds
+what does that mean => chat
+explain it like I'm five => chat
+go back => chat
+show me my accounts => chat
+take me to taxes => chat
+how do I use this => help
+help => help
+hey there how's your day => howru
+hi can you help me => help
+what is this app => whatisit
+what are you => who
+thank you so much => thanks
+you're funny => love
+I'm scared => worry
+I'm proud of myself => happyday
+guess what => guess
+I did it => didit
+I finally opened a roth ira => chat
+I opened a savings account => didstart
+I started my 401k => didstart
+I raised my contribution => didstart
+I got laid off last week => jobloss
+I won 5000 in the lottery => windfall
+my car was totaled => surprisebill
+I got into an accident => accident
+I got scammed => scammed
+I got a parking ticket => ticket
+my company got bought => companysold
+my company is going public => ipo
+my wife got a raise => raise
+my husband got laid off => jobloss
+my mom needs care => needscare
+my kids are expensive => kidcost
+my son turned 18 => kidgrown
+my daughter is getting married => theirwedding
+we're buying a house => house
+we're moving to colorado => tries stateCode=CO, localTaxPct=0
+we just had twins => saves kids=2
+I'm going back to school => degree
+I'm on unemployment => benefits
+I'm on disability => benefits
+I'm a student => student
+I'm a single mom => singleparent
+I'm 25 and have no savings => saves age=25
+I'm 50 and behind => saves age=50
+how do people afford houses => house
+how do rich people avoid taxes => tax
+how do I lower my taxes legally => tax
+how do I file as head of household => tries filingStatus=hoh
+how do I get my match => chat
+how do I start saving for retirement => startnow
+how do I know if I can retire => odds
+how do I retire at 50 => tries retireAge=50
+how do I invest 10000 => invest
+how do I choose funds => choosefunds
+how do bonds work => chat
+how does social security work => chat
+how does compound interest work => chat
+how does the stock market work => chat
+how does insurance work => chat
+how does medicare work => chat
+how are my odds calculated => how
+how much do I spend => myspend
+how much do I need in an emergency fund => howmuchcash
+how much will my kids college cost => savecollege
+how much would I have if I started at 25 => startsave
+how much is my house worth => homeworth
+how much equity do I have => homeworth
+how much tax on 50k => taxon
+how much house for 100k salary => houseon
+how much should I budget for food => foodbudget
+how much should I give to charity => charity
+how much is too much for a car => howmuchcar
+how much does a wedding cost => goals
+how long until I can retire => yearsleft
+how long would 1 million last => lastsum
+how often should I check this => checkoften
+how often should I check my investments => checkoften
+what's a safe withdrawal rate => chat
+what's better paying cash or financing a car => cashorloan
+what is the best age to retire => goodage
+what is the best way to save money => startnow
+what is my retirement income going to be => spend
+what is a good savings rate => much401
+what is a w2 => chat
+what is a will => chat
+what is escrow => chat
+what is a heloc => chat
+what is refinancing => chat
+what is equity => chat
+what is diversification => chat
+what is an etf => chat
+what is a hedge fund => chat
+what is an ira rollover => old401
+what is a mega backdoor roth => chat
+what does pebble know => help
+what happens at 65 => ahead
+what happens if I max my hsa => tries hsaAnnualContrib=4400
+what happens to my 401k if my company goes bankrupt => planbankrupt
+what if I quit my job => quit
+what if my rent doubles => rent
+what if I work until 70 => tries retireAge=70
+what if we both retire at 60 => tries retireAge=60
+what if I only save 5% => tries k401DeferralPct=5
+what if I take social security at 70 => tries ssClaimAge=70
+what if I lose half my money => losehalf
+what if I sell my house => buynow
+what if I stop investing for 5 years => coast
+what if I get sick => getsick
+what should I ask my employer => askhr
+what should I do with 10k => windfall
+what should I do before the end of the year => next
+what should I teach my kids => teachkids
+when should I start saving => startsave
+when should I sell => panic
+when is open enrollment => healthplan
+where can I get a loan => whereborrow
+where should I live => moveplace
+which state has the lowest taxes => notax
+who can help me => help
+why is my take home pay so low => checkless
+why do I need bonds => whybonds
+why is saving so hard => startnow
+why does my employer match => whymatch
+is a roth better => rothpre
+is my job safe => jobsafe
+is my money safe => moneysafe
+is debt bad => dti
+is renting throwing money away => renting
+is 100k a good salary => goodpay
+is 1 million enough to retire => enoughsum
+is a pension better than a 401k => difference
+do I have to pay taxes on a gift => gifttax
+do I need a budget => fiftythirty
+do I need a credit card => usecard
+do I need to do anything today => anythingdue
+do you save my data => privacy
+does my hsa roll over => hsaroll
+does it matter when I retire => whenmatters
+can I trust the stock market => trustmarket
+can I have too much in my 401k => toomuch401
+can I afford my life => affordany
+can I spend more => spendnow
+can I buy a boat => affordany
+can I withdraw my roth contributions => rothout
+can you do my taxes => dotaxes
+can you tell me what to buy => chat
+can you explain my plan => explainplan
+should I buy now or wait => lost
+should I use my savings to pay off debt => tries debts, cash=20000
+should I take the pension or lump sum => pensionlump
+should I max my hsa first => tries hsaAnnualContrib=4400
+should I pay off my mortgage before I retire => mortgage
+should I change jobs => offer
+should I move => moveplace
+should I get married for taxes => tries filingStatus=mfj, partnerAge=34
+should I contribute to roth or traditional => rothpre
+should I sell my car => sellcar
+should I get solar panels => solar
+should I get an MBA => degree
+should I have kids => tries kids=1
+my salary went up to 140000 => saves income=140000
+my 401k is at 150000 => saves k401Balance=150000
+my balance is 60k in my roth ira => saves iraRothBalance=60000
+change my retirement age to 62 => saves retireAge=62
+set my spending to 5000 => saves totalMonthly=5000
+I pay 1500 for rent => rent
+I pay 500 a month in student loans => chat
+I save 500 a month => saves planMonthlyContrib=500
+I contribute 8% => saves k401DeferralPct=8
+I get a 4% match => saves k401MatchRatePct=100, k401MatchCapPct=4, k401Match2RatePct=0, k401Match2CapPct=0, k401Match3RatePct=0, k401Match3CapPct=0, k401MatchInDollars=0, k401MatchMaxDollars=0, profitSharingPct=0
+I want 90k a year in retirement => tries goalAnnualSpend=90000
+I want to retire with 2 million => withsum
+I inherited a house => inherithome
+I have an old 401k with 30k => old401
+I have 5k in crypto => havein
+I have 20k in a CD => havein
+nope => chat
+hmm let me think => ok
+one sec => ok
+nvm => chat
+lets start over => chat
+my wife has 80k in her 401k => chat
+my husband puts 5% in his 401k => chat
+my wife has 30k in her roth ira => chat
+my wife has 30k in an ira => chat
+my husband's 401k has 60000 => chat
+my wife's salary is 70k => saves filingStatus=mfj, partnerAge=34, partnerIncome=70000
+my wife will get 2000 a month from social security => chat
+my husband gets 1500 a month in social security => chat
+my wife has a pension of 1800 a month => chat
+my wife has 10k in savings => chat
+my husband owes 20k on his car => saves debts
+my wife has 15k in student loans at 5% => saves debts
+my husband wants to retire at 60 => chat
+my wife retires at 62 => chat
+my husband will claim at 70 => chat
+my wife's employer matches 4% => chat
+my wife spends 500 a month => chat
+my wife gets paid 3000 a month => saves filingStatus=mfj, partnerAge=34, partnerIncome=36000
+my wife is self employed and makes 60k => saves filingStatus=mfj, partnerAge=34, partnerIncome=60000
+my husband makes 30 an hour => saves filingStatus=mfj, partnerAge=34, partnerIncome=62400
+my wife has a 403b with 40k => chat
+my wife maxes out her 401k => chat
+what if my husband retires at 60 => chat
+what if my wife makes 100k => tries filingStatus=mfj, partnerAge=34, partnerIncome=100000
+my wife turned 50 => saves filingStatus=mfj, partnerAge=50
+my partner makes 90k => saves filingStatus=mfj, partnerAge=34, partnerIncome=90000
+we have 80k in our 401k => saves k401Balance=80000
+my husband has an hsa with 5000 => chat
+my wife has 12k in crypto => chat
+my husband is 40 and makes 90k => saves filingStatus=mfj, partnerAge=40, partnerIncome=90000
+my wife makes 70k and has 80k in her 401k => saves filingStatus=mfj, partnerAge=34, partnerIncome=70000, partnerK401Balance=80000
+she has 80k in her 401k => chat
+he makes 60k => chat
+my wife just turned 40 => saves filingStatus=mfj, partnerAge=40
+my daughter just turned 5 => kidgrown
+my mom just turned 60 => kidgrown
+it's my wife's birthday => kidgrown
+my wife works at Chevron => theirjob
+my wife's employer matches 50% of the first 6% => chat
+my wife and I have 80k in our 401ks => saves k401Balance=80000
+my husband and I want to retire at 60 => tries retireAge=60
+I make 100k and my wife makes 80k => saves income=100000, filingStatus=mfj, partnerAge=34, partnerIncome=80000
+my mom has 200k in her 401k => chat
+my wife wants to move to Texas => saves stateCode=TX, localTaxPct=0
+my wife wants to retire in 5 years => chat
+I want my wife to retire at 60 => chat
+I have 30k in my ira => chat
+I have 30k in an ira => chat
+I owe 12k on my car => saves debts
+we owe 20k on our truck at 6% => saves debts
+what is my wife's 401k balance => chat
+how much does my wife make => chat
+when does my husband retire => chat
+how old is my wife => chat
+I own my house => chat
+what if she retires at 60 => chat
+I used to make 80k => chat
+I had 20k in savings last year => chat
+I need 20k in savings => tries cash=20000
+I'm trying to save 10k in cash => tries cash=10000
+I lost 5k in the market => chat
+I wish I made 200k => tries income=200000
+my friend says I should have 100k in my 401k => chat
+I don't make 100k => chat
+I almost have 100k in my 401k => chat
+people my age have 200k in their 401k => chat
+the average salary is 65k => chat
+my goal is 1 million => goals
+I want 1 million in my 401k => tries k401Balance=1000000
+my old salary was 90k => chat
+I made 90k last year => chat
+I'll make 150k next year => tries income=150000
+my boss makes 200k => chat
+I got a job offer for 150k => offer
+I was offered 140k => offer
+I spent 3000 on a couch => onebill
+I spent 500 on groceries this month => onebill
+I paid 2000 in taxes => tax
+I paid 400 for my car repair => onebill
+I have to pay 5000 for school => onebill
+I might get a 10k bonus => windfall
+my house was worth 300k when I bought it => chat
+my 401k lost 10k => saves k401Balance=132000
+my 401k went up 20k => saves k401Balance=162000
+my 401k dropped 10% => saves k401Balance=127800
+I moved 5000 from savings to my ira => chat
+I took 5000 out of savings => saves cash=31000
+I put 5000 into savings => saves cash=41000
+I put 2000 on my credit card => chat
+I took out a 10k loan => saves debts
+my salary is going to be 150k in june => tries income=150000
+I retire in 2040 => saves retireAge=48
+I was 30 when I started => lost
+my limit is 23500 => limits
+I have 2 jobs => lost
+my credit score is 720 => score
+my car is worth 15k => worth
+my rent is 40% of my income => percent
+I give 10% to church => charity
+I tip 20% => lost
+inflation is 3% => inflation
+my mortgage rate is 6.5% => mortgage
+my mortgage is 2100 a month => mortgage
+my car payment is 450 => howmuchcar
+I pay 450 for my car => onebill
+my student loan payment is 300 => debt
+I have a 401k loan of 8000 => loan401
+my employer puts in 5000 a year => chat
+my hourly rate went from 20 to 25 => saves income=52000
+it costs me 300 a month for daycare => onebill
+my salary went from 100k to 120k => saves income=120000
+my 401k went from 140k to 150k => saves k401Balance=150000
+my 401k went up to 160k => saves k401Balance=160000
+I put 5000 into my roth ira => saves iraRothBalance=43000
+I moved 5000 from savings to my roth ira => saves cash=31000, iraRothBalance=43000
+my credit score is 640 => score
+my credit score is 810 => score
+my employer puts in 4% => chat
+I have 30k in savings => saves cash=30000
+my wife's 401k went up 5k => chat
+I'll get 1800 a month from social security => saves ssBenefitAt67=1800
+I won't retire until 65 => chat
+I'm not married => single
+I no longer work at Google => chat
+I didn't get a raise => askraise
+I haven't got a 401k => noplan
+I don't have a mortgage => mortgage
+I never saved anything => lost
+my salary was 90k but now it's 110k => chat
+I'm probably going to retire at 62 => tries retireAge=62
+I plan to retire at 62 => tries retireAge=62
+I'm retiring at 62 => tries retireAge=62
+I will retire at 62 => saves retireAge=62
+we were thinking of moving to Texas => tries stateCode=TX, localTaxPct=0
+I said 90k => lost
+I put 200 a month on my credit card => saves debtExtraMonthly=60
+I paid 2000 on my credit card => saves debts
+I don't work at Google anymore => lost
+I'm not retiring at 62 => chat
+I'm not going to retire at 62 => tries retireAge=62
+I can't save 500 a month => chat
+I can't afford to put 10% in my 401k => chat
+I stopped putting money in my 401k => saves k401DeferralPct=0
+I put nothing in my 401k => saves k401DeferralPct=0
+I have no debt => debtfree
+I don't have any savings => nosavings
+I have nothing saved => nosavings
+we make about 150k => saves income=150000
+I make around 85k before tax => saves income=85000
+I make 5k a month after tax => chat
+I bring home 5000 a month => chat
+my take home is 4500 a month => chat
+I get paid 2500 every two weeks => saves income=65000
+I take home 1800 every two weeks => chat
+I owe my parents 5k => oweperson
+I owe 3000 in taxes => latefile
+I owe the irs 4000 => latefile
+my deductible is 3000 => chat
+I need 5000 for a new roof => saves goals
+I want to give my kids 10000 => gifttax
+I got a 3000 refund => windfall
+my bonus is 10k a year => windfall
+I have a 5000 bonus coming => windfall
+my wife and I spend 7000 a month => saves totalMonthly=7000
+my kids are 5 and 8 => saves kids=2
+I have a 5 year old => kidage
+my daughter is 17 => kidage
+I'm 34 and my wife is 36 => saves age=34, filingStatus=mfj, partnerAge=36
+I turned 35 last week => saves age=35
+I'll be 35 next month => lost
+I have 500k in stocks => whichacct
+I own 100 shares of Apple => chat
+I have 50k in index funds => whichacct
+my brokerage account has 40k => whichacct
+I have 60k in vanguard => whichacct
+I have 20k in robinhood => whichacct
+I have 10k in checking and 15k in savings => saves cash=25000
+my hsa has 6000 => saves hsaBalance=6000
+my salary is 20k => chat
+my 401k is worth 1.2 million => chat
+my kids are 5, 8 and 19 => saves kids=2
+I give my son 200 a month => gifttax
+I get paid 2500 twice a month => saves income=60000
+I get paid 1200 a week => saves income=62400
+are we going to be ok => status
+is it dumb to rent forever => renting
+how much should a wedding cost => goals
+what's my biggest expense => flow
+can I quit in five years => quit
+do I have enough to buy a motorcycle => affordany
+my roof is leaking => surprisebill
+what's the smartest thing to do with 2 grand => windfall
+should I keep my old car or buy new => keepcar
+my rent is killing me => rent
+how do credit card rewards work => debt
+is an index fund safe => chat
+what do I tell HR about my contribution => chat
+my paycheck got smaller => checkless
+why did my paycheck go down in january => checkless
+I feel guilty spending money => spendnow
+how do I say no to friends who want to go out => sayno
+is 5% on savings real => chat
+what's an expense ratio again => chat
+my employer stopped matching => matchstopped
+do I need earthquake insurance => insurance
+my parents want to borrow money => familymoney
+how much is a kid in daycare per year => kidcost
+what should a 40 year old have in stocks => mix
+I'm scared of the stock market => worry
+can the government take my 401k => taken
+do I lose my match if I quit => match
+what happens to my HSA if I get fired => hsaroll
+explain vesting => chat
+when am I vested => chat
+I want to be a millionaire => future
+how many years until I have a million => future
+is my emergency fund too big => cash
+I just opened a roth => chat
+we're trying for a baby => trybaby
+I'm getting laid off next month => jobloss
+should I pay my mom's bills => familymoney
+what does rebalancing do => chat
+is Social Security taxable => sstax
+do I pay state tax if I move mid year => movetax
+can I write off my home office => homeoffice
+what tax bracket will I be in when I retire => rettax
+how much can I give my kid tax free => tax
+should I do a Roth conversion this year => rothpre
+my wife and I disagree about money => fights
+I inherited 50k from my grandma => windfall
+I sold my house for 500k => soldhome
+I found $100 on the street => lost
+how much interest does my savings earn => wherecash
+which is better paying off the car or the card => whichdebt
+can I skip a month of saving => skipmonth
+remind me to rebalance in march => chat
+what did I change last time => changed
+how's my progress => done
+that joke was terrible => joke
+you're a rock => rock
+do you ever sleep => sleep
+nice => glad
+ok thanks bye => thanks
+how come my 401k went down => whydown
+is a 15 year mortgage smarter => fifteen
+should I tell my spouse about my debt => telldebt
+how much life insurance is enough => insurance
+do teachers get a pension and social security => ss
+can I retire and still work part time => parttime
+what happens if I outlive my money => runout
+should I get rid of my gym membership => subscription
+I got denied for a credit card => denied
+what's a good first investment => invest
+is day trading worth it => daytrade
+my car needs new tires => surprisebill
+do I have to pay back my 401k loan if I quit => loanleave
+how do I pick a beneficiary => benef
+should we have a joint bank account => combine
+when does my employer match show up => match
+what's better, HSA or FSA => difference
+I forgot to file my taxes => latefile
+how long to save for a house => downpay
+do I qualify for food stamps => foodhelp
+is my pension safe => pensionsafe
+what if I die before retirement => dieearly
+how do I explain a 401k to my girlfriend => chat
+why is everything so complicated => ugh
+how do I stick to a budget => stickbudget
+should I put my bonus in my 401k => windfall
+can you show me my goals => goals
+my company contributes 5% => chat
+my job puts in 3 percent => chat
+I work and put 7% in my 401k => saves k401DeferralPct=7
+my 401k loan if I quit => loanleave
+I can't pay my taxes => latefile
+my mortgage application was denied => denied
+Wouldn't the full match be at 8%? => match
+Isn't the full match at 6%? => match
+shouldn't the whole match be 6%? => match
+is 6% the full match? => match
+the full match is at 6% => match
+do I need to put in 6% to get the full match? => match
+I thought the full match was 8% => match
+my company does a full match up to 6% => saves k401MatchRatePct=100, k401MatchCapPct=6, k401Match2RatePct=0, k401Match2CapPct=0, k401Match3RatePct=0, k401Match3CapPct=0, k401MatchInDollars=0, k401MatchMaxDollars=0, profitSharingPct=0
+full match on the first 5% => saves k401MatchRatePct=100, k401MatchCapPct=5, k401Match2RatePct=0, k401Match2CapPct=0, k401Match3RatePct=0, k401Match3CapPct=0, k401MatchInDollars=0, k401MatchMaxDollars=0, profitSharingPct=0
+is it a full match up to 5%? => match
+does my employer match 5%? => match
+wouldn't my employer match 5%? => match
+So there's a limit to the 401(k) match based on salary, so it can cap out before the percentage is matched by the employee? => match
+is there a limit on the match? => match
+is my match capped by my salary? => match
+does the match stop at a certain income? => match
+is there a salary cap on 401k matching? => match
+what's the pay limit for a 401k match? => match
+my match is capped at $5,000 => match
+my employer caps the match at 5% of pay => saves k401MatchRatePct=100, k401MatchCapPct=5, k401Match2RatePct=0, k401Match2CapPct=0, k401Match3RatePct=0, k401Match3CapPct=0, k401MatchInDollars=0, k401MatchMaxDollars=0, profitSharingPct=0
+what's the most my employer will match on my salary? => match
+why is my match limited? => match
+So I'm not getting my full match => match
+I'm not getting the whole match => match
+I'm missing some of my match => match
+am I losing money on my match? => match
+am I leaving money on the table? => match
+so I'm not getting the full amount of money => lost
+Why is it 6.5 => lost
+why is it 6% => lost
+why not 8% => lost
+wouldn't it be 8%? => lost
+why does it take 6% to get the match? => match
+why is the full match 6%? => match
+how come the full match is 6%? => match
+what if my match was 100% of the first 8%? => tries k401MatchRatePct=100, k401MatchCapPct=8, k401Match2RatePct=0, k401Match2CapPct=0, k401Match3RatePct=0, k401Match3CapPct=0, k401MatchInDollars=0, k401MatchMaxDollars=0, profitSharingPct=0
+if I put in 10% do I get the full match? => match
+should I put in 8% to get the full match? => match
+does my employer match catch-up contributions? => match
+is my match worked out each paycheck? => match
+what is a true-up? => chat
+what is a true up => chat
+do I lose match if I max out early? => match
+what happens to my match if I hit the limit early? => match
+does my pension rise with prices => pensioncola
+is my pension adjusted for inflation => pensioncola
+my pension has a cola => pensioncola
+will inflation hurt my pension => pensioncola
+my pension is fixed for life => pensioncola
+does my pension keep up with inflation => pensioncola
+what is a cola => chat
+what's a cost of living adjustment => chat
+am I keeping up with my plan => checkin
+monthly check-in => checkin
+check in => checkin
+am I ahead or behind => checkin
+am I behind => checkin
+am I ahead of my plan => checkin
+I want to update my balances => checkin
+am I sticking to my plan => checkin
+am I on pace => checkin
+What if I win 5 million in the lottery? => lottery
+what if I won a million dollars => lottery
+what if I win $10m => lottery
+what if we win ten million dollars in the lottery => lottery
+what if I win half a million on a scratch-off => lottery
+if I won 250k playing powerball => lottery
+what if I win 1.5 billion in the powerball => lottery
+can I retire if I win 3 million in the lottery? => lottery
+would 5 million from the lottery be enough to retire? => lottery
+I make 90k, what if I win the lottery => lottery
+I won $500 on a scratch ticket => windfall
+my husband won $5000 => windfall
+what are the odds of winning the lottery => ticket
+should I buy lottery tickets? => ticket
+my brother won 2 million in the lottery => lost
+I won a lawsuit for 2 million => lost
+if I win $1,000 a week for life => lost
+we won 3 games => lost
+I never win anything => lost
+thanks a million => thanks
+I have a million questions => lost
+I have half a million in my 401k => saves k401Balance=500000
+my house is worth a million => saves homeValue=1000000
+I want to retire with half a million => withsum
+how long would half a million last => lastsum
+is a million enough to retire => enoughsum
+can I import my balances => file
+can I upload a csv from fidelity => file
+import my schwab positions => file
+how do I load my statement => file
+can you read my fidelity account => file
+does cairn take csv files => file
+how do I export from schwab => file
+can I bring in my holdings from a spreadsheet => file
+can I open a brokerage account at fidelity => taxable
+should I use my savings account => cash
+should I open an account at schwab => window
+how do I import a backup => chat
+is my brokerage account too risky => acctfit
+is my 401k too aggressive => acctfit
+is my ira too conservative => acctfit
+is my roth ira too safe => acctfit
+is my hsa too risky => acctfit
+does my 401k fit my risk tolerance => acctfit
+does my brokerage account match my risk level => acctfit
+do my investments match my risk tolerance => riskfit
+do my accounts fit my risk tolerance => acctfit
+which of my accounts is too risky => acctfit
+which account is the riskiest => acctfit
+check each account => acctfit
+how risky is my 401k => acctfit
+is my wife's 401k too aggressive => acctfit
+is my brokerage window too risky => acctfit
+is my target date fund right for me => fundyear
+which year target date fund fits me => fundyear
+what target date fund year should i be in => fundyear
+does my target date fund fit my retirement date => fundyear
+is my tdf too aggressive => fundyear
+is my target retirement fund too conservative => fundyear
+is a 2055 target date fund right for me => fundyear
+whats the best target date fund => chat
+how do target date funds work => chat
+is my portfolio too risky for my age => riskfit
+am I too conservative for my age => riskfit
+what's my risk tolerance => riskfit
+is my mix right for my age => riskfit
+how much should I have in stocks at my age => riskfit
+is my allocation right for someone retiring at 58 => tries retireAge=58
+does my mix match my risk level => riskfit
+does my company match risk being cut => match
+how do my savings compare at my age => peers
+are short term gains taxed differently => gains
+short-term vs long-term capital gains => gains
+what tax would I pay if I sold my stocks => gains
+how are dividends taxed => earnedtax
+is the interest on my savings taxed => earnedtax
+will my mortgage be paid off when I retire => mortgage
+does my savings account count in my odds => cashcounts
+what's a qualified dividend => chat
+my cost basis is 20000 => saves brokeragePaid=20000
+my dividends are 1200 a year => saves dividendIncome=1200
+what if one of us dies first => alone
+what if my wife dies => alone
+will my husband be ok if I die => alone
+what happens when my partner passes away => alone
+should I itemize => itemize
+can I deduct my property tax => itemize
+is property tax deductible => itemize
+my property tax is $6,000 => saves propertyTax=6000
+my gifts to charity are $2,000 => saves charityYearly=2000
+is my mortgage interest tax deductible => itemize
