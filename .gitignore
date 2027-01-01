@@ -1,0 +1,7 @@
+bin/
+obj/
+out/
+dist/
+_site/
+node_modules
+Cairn.exe

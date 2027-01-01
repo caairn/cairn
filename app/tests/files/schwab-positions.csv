@@ -1,0 +1,24 @@
+"Positions for All-Accounts as of 09:40 AM ET, 2026/12/23"
+
+"Individual ...101"
+"Symbol","Description","Qty (Quantity)","Price","Price Chng $ (Price Change $)","Price Chng % (Price Change %)","Mkt Val (Market Value)","Day Chng $ (Day Change $)","Day Chng % (Day Change %)","Cost Basis","Gain $ (Gain/Loss $)","Gain % (Gain/Loss %)","Ratings","Reinvest?","Reinvest Capital Gains?","% of Acct (% of Account)","Security Type",
+"SCHB","SCHWAB US BROAD MARKET ETF","410","$26.10","$0.11","0.42%","$10,701.00","$45.10","0.42%","$8,000.00","$2,701.00","33.76%","--","Yes","N/A","79.2%","ETFs & Closed End Funds",
+"BRK/B","BERKSHIRE HATHAWAY INC CLASS B","5","$500.00","-$1.11","-0.22%","$2,500.00","-$5.55","-0.22%","$2,000.00","$500.00","25%","A","No","N/A","18.5%","Equity",
+"Cash & Cash Investments","--","--","--","--","--","$310.22","$0.00","0%","--","--","--","--","--","--","2.3%","Cash and Money Market",
+"Account Total","","--","--","--","--","$13,511.22","$39.55","0.29%","$10,000.00","$3,201.00","32.01%","--","--","--","--","--",
+
+"Roth Contributory IRA ...202"
+"Symbol","Description","Qty (Quantity)","Price","Price Chng $ (Price Change $)","Price Chng % (Price Change %)","Mkt Val (Market Value)","Day Chng $ (Day Change $)","Day Chng % (Day Change %)","Cost Basis","Gain $ (Gain/Loss $)","Gain % (Gain/Loss %)","Ratings","Reinvest?","Reinvest Capital Gains?","% of Acct (% of Account)","Security Type",
+"SWTSX","SCHWAB TOTAL STOCK MARKET INDEX","2,560.5","$15.10","$0.07","0.47%","$38,663.55","$179.24","0.47%","$30,000.00","$8,663.55","28.88%","--","Yes","Yes","100%","Mutual Fund",
+"Cash & Cash Investments","--","--","--","--","--","$0.00","$0.00","0%","--","--","--","--","--","--","0%","Cash and Money Market",
+"Account Total","","--","--","--","--","$38,663.55","$179.24","0.47%","$30,000.00","$8,663.55","28.88%","--","--","--","--","--",
+
+"Designated Bene Plan/TOD ...303"
+"Symbol","Description","Qty (Quantity)","Price","Price Chng $ (Price Change $)","Price Chng % (Price Change %)","Mkt Val (Market Value)","Day Chng $ (Day Change $)","Day Chng % (Day Change %)","Cost Basis","Gain $ (Gain/Loss $)","Gain % (Gain/Loss %)","Ratings","Reinvest?","Reinvest Capital Gains?","% of Acct (% of Account)","Security Type",
+"SGOV","ISHARES 0-3 MONTH TREASURY BOND ETF","20","$100.50","$0.01","0.01%","$2,010.00","$0.20","0.01%","$2,008.00","$2.00","0.1%","--","No","N/A","100%","ETFs & Closed End Funds",
+"Account Total","","--","--","--","--","$2,010.00","$0.20","0.01%","$2,008.00","$2.00","0.1%","--","--","--","--","--",
+
+"Inherited IRA ...404"
+"Symbol","Description","Qty (Quantity)","Price","Price Chng $ (Price Change $)","Price Chng % (Price Change %)","Mkt Val (Market Value)","Day Chng $ (Day Change $)","Day Chng % (Day Change %)","Cost Basis","Gain $ (Gain/Loss $)","Gain % (Gain/Loss %)","Ratings","Reinvest?","Reinvest Capital Gains?","% of Acct (% of Account)","Security Type",
+"SWTSX","SCHWAB TOTAL STOCK MARKET INDEX","500","$15.10","$0.07","0.47%","$7,550.00","$35.00","0.47%","$6,000.00","$1,550.00","25.83%","--","Yes","Yes","100%","Mutual Fund",
+"Account Total","","--","--","--","--","$7,550.00","$35.00","0.47%","$6,000.00","$1,550.00","25.83%","--","--","--","--","--",

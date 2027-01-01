@@ -1,0 +1,155 @@
+{
+ "_": "What the v3 single file writes to localStorage, with extra accounts, a custom employer and finished steps.",
+ "key": "cairn_state_v4",
+ "data": {
+  "mode": "app",
+  "taxYear": 2026,
+  "pebbleTone": "auto",
+  "household": {
+   "name": "Sample Household",
+   "filingStatus": "mfj",
+   "age": 41,
+   "spouseAge": 39,
+   "state": "CO",
+   "salary": 142000,
+   "dependents": 2
+  },
+  "employer401k": {
+   "id": "custom-1",
+   "name": "Acme Tools",
+   "sector": "Custom",
+   "tiers": [
+    {
+     "matchPct": 100,
+     "upToPct": 3
+    },
+    {
+     "matchPct": 50,
+     "upToPct": 2
+    }
+   ],
+   "capDollars": 0,
+   "nonElectivePct": 1,
+   "vesting": "3-year cliff",
+   "trueUp": true
+  },
+  "employerContribPct": 6,
+  "customEmployers": [
+   {
+    "id": "custom-1",
+    "name": "Acme Tools",
+    "sector": "Custom",
+    "tiers": [
+     {
+      "matchPct": 100,
+      "upToPct": 3
+     },
+     {
+      "matchPct": 50,
+      "upToPct": 2
+     }
+    ],
+    "nonElectivePct": 1,
+    "vesting": "3-year cliff",
+    "trueUp": true
+   }
+  ],
+  "accounts": [
+   {
+    "id": "a1",
+    "name": "Employer 401(k)",
+    "type": "401k",
+    "balance": 210000,
+    "annualContrib": 8520
+   },
+   {
+    "id": "a2",
+    "name": "Old job 401(k)",
+    "type": "401k",
+    "balance": 36000,
+    "annualContrib": 0
+   },
+   {
+    "id": "a3",
+    "name": "Roth IRA",
+    "type": "roth_ira",
+    "balance": 41000,
+    "annualContrib": 3000
+   },
+   {
+    "id": "a4",
+    "name": "Brokerage",
+    "type": "brokerage",
+    "balance": 15000,
+    "annualContrib": 1200
+   },
+   {
+    "id": "a5",
+    "name": "Savings",
+    "type": "cash",
+    "balance": 30000,
+    "annualContrib": 0
+   }
+  ],
+  "debts": [
+   {
+    "id": "d1",
+    "name": "Car",
+    "balance": 9000,
+    "apr": 5.4,
+    "minPayment": 240
+   }
+  ],
+  "extraDebtMonthly": 50,
+  "retirement": {
+   "retireAge": 64,
+   "ssClaimAge": 68,
+   "annualSpending": 72000,
+   "stockAllocation": 80
+  },
+  "riskAnswers": {
+   "drop20": 2,
+   "horizon": 3,
+   "sleep": 2,
+   "priority": 2
+  },
+  "goals": [
+   {
+    "id": "g1",
+    "name": "Emergency fund (6 mo)",
+    "target": 32000,
+    "current": 22000,
+    "targetYear": 2027
+   },
+   {
+    "id": "g2",
+    "name": "Kitchen",
+    "target": 40000,
+    "current": 5000,
+    "targetYear": 2029
+   }
+  ],
+  "completedMoves": {
+   "move-match": true
+  },
+  "estate": {
+   "will": true,
+   "beneficiaries": false,
+   "poa": false,
+   "healthcare": false
+  }
+ },
+ "expect": {
+  "income": 142000,
+  "retireAge": 64,
+  "ssClaimAge": 68,
+  "filingStatus": "mfj",
+  "partnerAge": 39,
+  "kids": 2,
+  "k401Balance": 210000,
+  "k401Match2RatePct": 50,
+  "iraRothBalance": 41000,
+  "cash": 30000,
+  "debtExtraMonthly": 50
+ }
+}
